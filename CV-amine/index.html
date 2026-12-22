@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<title>Mohammed Amine IDRISSI TAGHKI — Lead Dev Salesforce</title>
+<script>let t;try{t=localStorage.getItem('theme')}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')</script>
+<meta name="description" content="Portfolio de Mohammed Amine IDRISSI TAGHKI, Lead Dev Salesforce à Lyon : Agentforce, Data 360, CX Cloud, CI/CD GitHub, IA pour le développement.">
+<style>
+:root{--bg:#ffffff;--card:#ffffff;--ink:#0f1b2d;--text:#1e293b;--muted:#475569;--accent:#14b8a6;--accent-dark:#0f766e;--soft:#f0fdfa;--chip:#f1f5f9;--line:#e2e8f0;--btn-bg:#0f1b2d;--btn-fg:#fff;--sf:#0176d3}
+:root[data-theme=dark]{--bg:#0b1424;--card:#0f1b2d;--ink:#e8eef7;--text:#cbd5e1;--muted:#94a3b8;--accent:#2dd4bf;--accent-dark:#5eead4;--soft:rgba(45,212,191,.1);--chip:#16233a;--line:#1f2e47;--btn-bg:#2dd4bf;--btn-fg:#0b1424}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{font:400 16px/1.7 Ubuntu,system-ui,sans-serif;background:var(--bg);color:var(--text)}
+h1,h2,h3{color:var(--ink);font-weight:700}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-weight:500}
+a{color:var(--accent-dark)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:10px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.i{width:18px;height:18px;flex:none}
+
+/* en-tête */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+.brand{font-weight:700;color:var(--ink);text-decoration:none;letter-spacing:.35em;font-size:15px}
+nav{display:flex;gap:30px}
+nav a{color:var(--text);text-decoration:none;font-size:15.5px;transition:color .2s}
+nav a:hover{color:var(--accent-dark)}
+@media (max-width:860px){nav{display:none}}
+.head-right{display:flex;gap:8px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:99px;border:1.5px solid var(--ink);color:var(--ink);font-weight:500;font-size:14.5px;text-decoration:none;transition:background-color .2s,color .2s}
+.pill:hover{background:var(--ink);color:var(--bg)}
+.pill .i{width:16px;height:16px}
+.round{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:border-color .2s}
+.round:hover{border-color:var(--accent)}
+.theme .moon,:root[data-theme=dark] .theme .sun{display:none}
+:root[data-theme=dark] .theme .moon{display:block}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1fr 350px;gap:24px 64px;padding:64px 0 72px}
+.eyebrow{font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+h1{line-height:.98;letter-spacing:-.035em;margin:18px 0 34px;font-size:clamp(46px,6.4vw,86px)}
+h1 span{display:block;font-weight:300}
+.tagline{font-size:clamp(19px,2vw,25px);line-height:1.45;color:var(--muted);max-width:660px}
+.tagline b{color:var(--ink);font-weight:500}
+.figures{display:grid;grid-template-columns:repeat(4,1fr);margin-top:32px;border-top:1.5px solid var(--ink);max-width:720px}
+.figures div{padding:14px 18px 6px 0}
+.figures div+div{border-left:1px solid var(--line);padding-left:18px}
+.figures b{display:block;font-size:clamp(24px,2.6vw,32px);line-height:1.1;color:var(--ink);letter-spacing:-.01em}
+.figures span{font-size:14px;color:var(--muted)}
+@media (max-width:640px){.figures{grid-template-columns:repeat(2,1fr)}.figures div:nth-child(3){border-left:0;padding-left:0}}
+.actions{display:flex;flex-wrap:wrap;align-items:flex-start;gap:14px;margin-top:32px}
+.big{display:inline-flex;align-items:center;gap:12px;height:54px;padding:0 26px;border-radius:99px;background:var(--btn-bg);color:var(--btn-fg);font-weight:700;font-size:16px;text-decoration:none;transition:box-shadow .2s}
+.big:hover{box-shadow:0 0 0 5px var(--soft)}
+.icon-btn{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:500;color:var(--ink);text-decoration:none}
+.icon-btn span{width:54px;height:54px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;transition:background-color .2s,color .2s}
+.icon-btn:hover span{background:var(--ink);color:var(--bg)}
+.portrait{align-self:center}
+.portrait img{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;object-position:50% 30%;border-radius:999px 999px 24px 24px}
+.portrait p{font-size:13px;color:var(--muted);text-align:right;margin-top:12px}
+@media (max-width:900px){.hero{grid-template-columns:1fr;padding-top:36px}.portrait{order:-1;max-width:170px}.portrait p{text-align:left}}
+
+/* sections */
+section{padding:72px 0 24px;scroll-margin-top:76px}
+.kicker{font-size:13px;color:var(--accent-dark)}
+.kicker::before{content:'// ';color:var(--muted)}
+.title{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin:10px 0 10px}
+h2{font-size:clamp(28px,3.4vw,38px);letter-spacing:-.02em;line-height:1.15}
+.status{font-size:12px;padding:3px 10px;border-radius:8px;background:var(--soft);color:var(--accent-dark);border:1px solid var(--line)}
+.intro{color:var(--muted);max-width:720px;margin-bottom:28px}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px 26px;transition:border-color .2s,box-shadow .2s}
+.card:hover{border-color:var(--accent);box-shadow:0 8px 28px rgba(15,27,45,.06)}
+.card .ref{font-size:12.5px;color:var(--accent-dark)}
+.card .ref::before{content:'// ';color:var(--muted)}
+.card h3{font-size:18px;margin:10px 0 8px;display:flex;align-items:center;gap:10px}
+.card h3 .i{width:22px;height:22px;color:var(--accent-dark)}
+.card p{color:var(--muted);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{font-size:13px;font-weight:500;padding:5px 12px;border-radius:99px;border:1px solid var(--line);color:var(--ink)}
+
+.expertise{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.expertise .wide{grid-column:span 2}
+@media (max-width:900px){.expertise{grid-template-columns:1fr}.expertise .wide{grid-column:auto}}
+.cert{display:flex;align-items:center;gap:14px;margin:14px 0 12px}
+.cert>span{width:52px;height:52px;border-radius:14px;background:var(--soft);display:grid;place-items:center;color:var(--accent-dark)}
+.cert>span .i{width:26px;height:26px}
+.cert b{display:block;color:var(--ink);font-size:17px}
+
+.tools{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+@media (max-width:1000px){.tools{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.tools{grid-template-columns:1fr}}
+.tools .card{padding:18px}
+.tools h3{font-size:15.5px;margin:0 0 12px}
+.tool{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:var(--chip);margin-bottom:8px;font-size:14.5px;font-weight:500;color:var(--ink)}
+.logo{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;flex:none;background:var(--c,#0f766e);color:var(--f,#fff)}
+.logo .i{width:17px;height:17px}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media (max-width:900px){.steps{grid-template-columns:1fr}}
+.step-head{display:flex;justify-content:space-between;align-items:center}
+.num{font-size:14px;padding:6px 10px;border-radius:10px;background:var(--soft);color:var(--accent-dark)}
+.step-head .i{width:22px;height:22px;color:var(--accent-dark)}
+
+.numbers{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}
+@media (max-width:900px){.numbers{grid-template-columns:repeat(2,1fr)}}
+.numbers b{display:block;font-size:30px;color:var(--ink);line-height:1.2}
+.numbers p{font-size:14px}
+
+.timeline{position:relative;display:grid;gap:18px;padding-left:34px}
+.timeline::before{content:'';position:absolute;left:10px;top:10px;bottom:10px;width:1.5px;background:var(--line)}
+.job{position:relative}
+.job::before{content:'';position:absolute;left:-30px;top:30px;width:12px;height:12px;border-radius:50%;background:var(--accent-dark);box-shadow:0 0 0 5px var(--soft)}
+.job-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:flex-start}
+.job .ref{display:block}
+.job h3{font-size:21px;margin:4px 0 2px}
+.date{font-size:12.5px;font-weight:700;padding:6px 12px;border-radius:8px;background:var(--chip);color:var(--ink);white-space:nowrap}
+.org{color:var(--muted);font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}
+.tag{font-size:12px;padding:2px 8px;border-radius:6px;background:var(--soft);color:var(--accent-dark);border:1px solid var(--line)}
+.job ul{margin:12px 0 0 18px;color:var(--text);font-size:15.5px}
+.job li{margin-bottom:4px}
+.job li::marker{color:var(--accent)}
+.job li ul{margin-top:4px}
+
+.edu{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media (max-width:900px){.edu{grid-template-columns:1fr}}
+
+.contact{margin:72px 0 40px;padding:56px 44px;border-radius:28px;background:#0f1b2d;color:#cbd5e1}
+.contact .kicker{color:#5eead4}
+.contact h2{color:#fff}
+.contact p{max-width:640px;margin-top:8px}
+.contact .actions{margin-top:26px}
+.contact .big{background:#2dd4bf;color:#0b1424}
+.contact .pill{border-color:#e8eef7;color:#e8eef7;height:54px}
+.contact .pill:hover{background:#e8eef7;color:#0f1b2d}
+footer{padding:0 0 40px;text-align:center;font-size:14px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <a class="brand" href="#top">A·I·T</a>
+ <nav aria-label="Sections"><a href="#expertise">Expertise</a><a href="#outils">Outils</a><a href="#parcours">Parcours</a><a href="#formation">Formation</a><a href="#contact">Contact</a></nav>
+ <div class="head-right">
+  <a class="pill" href="cv.html">CV en ligne<svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#arrow-up-right"/></svg></a>
+  <button class="round theme" id="theme" type="button" aria-label="Basculer entre mode clair et mode sombre"><svg class="i sun" aria-hidden="true"><use href="assets/img/icons.svg#sun"/></svg><svg class="i moon" aria-hidden="true"><use href="assets/img/icons.svg#moon"/></svg></button>
+ </div>
+</div></header>
+
+<main class="wrap" id="top">
+ <div class="hero">
+  <div>
+   <p class="eyebrow">Lead Dev Salesforce · HomeServe · Lyon</p>
+   <h1>Mohammed Amine <span>Idrissi Taghki</span></h1>
+   <p class="tagline"><b>Des orgs Salesforce propres, une équipe qui livre.</b> J’encadre 10 devs chez HomeServe et je travaille surtout sur Agentforce, Data 360 et CX Cloud.</p>
+   <div class="figures">
+    <div><b>~6 ans</b><span>Salesforce, Capgemini puis HomeServe</span></div>
+    <div><b>10 devs</b><span>encadrés aujourd’hui</span></div>
+    <div><b>70 %+</b><span>du code d’une org refondu</span></div>
+    <div><b>2 certifs</b><span>Platform Dev I · JS Dev I</span></div>
+   </div>
+   <div class="actions">
+    <a class="big" href="cv.pdf" download>Exporter mon CV en PDF<svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#arrow-down"/></svg></a>
+    <a class="icon-btn" href="mailto:amine.idrissi.taghki@gmail.com"><span><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#mail"/></svg></span>E-mail</a>
+   </div>
+  </div>
+  <div class="portrait">
+   <img src="assets/img/photo.jpg" alt="Portrait de Mohammed Amine IDRISSI TAGHKI" width="480" height="592">
+   <p>HomeServe Membership depuis janvier 2026 : Agentforce, Data 360 et CX Cloud</p>
+  </div>
+ </div>
+
+ <section id="expertise">
+  <p class="kicker mono">salesforce.expertise</p>
+  <div class="title"><h2>Ce que j’apporte à une équipe</h2><span class="status mono">● en production</span></div>
+  <p class="intro">Près de 6 ans sur Salesforce : de la TMA multi-clients chez Capgemini à la direction technique d’une équipe chez HomeServe.</p>
+  <div class="expertise">
+   <article class="card wide">
+    <p class="ref mono">SF-01 · architecture</p>
+    <h3><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#network"/></svg>Refondre une org sans tout casser</h3>
+    <p>Refonte d’une org HomeServe : plus de 70 % du code nettoyé ou réécrit, passage à une approche « standard first » et modèle de données simplifié.</p>
+    <div class="chips"><span class="chip">Standard first</span><span class="chip">Modèle de données</span><span class="chip">Revues de code</span></div>
+   </article>
+   <article class="card">
+    <p class="ref mono">SF-02 · certifications</p>
+    <div class="cert"><span><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#award"/></svg></span><div><b>Platform Developer I</b><span>Salesforce</span></div></div>
+    <div class="cert"><span><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#award"/></svg></span><div><b>JavaScript Developer I</b><span>Salesforce</span></div></div>
+   </article>
+   <article class="card">
+    <p class="ref mono">SF-03 · équipe</p>
+    <h3><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#users"/></svg>Encadrer une équipe mixte</h3>
+    <p>10 devs Salesforce, back-end, front-end, data / IA et téléphonie. Conception technique, specs, chiffrage et revues de code.</p>
+   </article>
+   <article class="card">
+    <p class="ref mono">SF-04 · données et IA</p>
+    <h3><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#sparkles"/></svg>Mettre l’IA au service du conseiller</h3>
+    <p>Segmentation via Data 360, CX Cloud via Omni-Channel, Coworker connecté à la base Mayday et résumés à froid pour une vue 360 du client.</p>
+   </article>
+   <article class="card">
+    <p class="ref mono">SF-05 · livraison</p>
+    <h3><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#shield-check"/></svg>Livrer de façon fiable et conforme</h3>
+    <p>CI/CD GitHub mise en place from scratch après GitLab, puis renforcée pour la réglementation SOX et l’intégrité des packages.</p>
+   </article>
+  </div>
+ </section>
+
+ <section id="outils">
+  <p class="kicker mono">stack.environnement</p>
+  <div class="title"><h2>Mon environnement et mes outils</h2><span class="status mono">● running</span></div>
+  <p class="intro">Les technologies que j’utilise en mission, de la plateforme Salesforce à la CI/CD.</p>
+  <div class="tools">
+   <div class="card"><h3>Plateforme</h3>
+    <div class="tool"><span class="logo" style="--c:#0176d3"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#code"/></svg></span>Apex</div>
+    <div class="tool"><span class="logo" style="--c:#0176d3"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#component"/></svg></span>LWC</div>
+    <div class="tool"><span class="logo" style="--c:#0176d3"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#workflow"/></svg></span>Flow</div>
+    <div class="tool"><span class="logo" style="--c:#0176d3"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#life-buoy"/></svg></span>Service Cloud</div>
+    <div class="tool"><span class="logo" style="--c:#0176d3"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#wrench"/></svg></span>Field Service</div>
+    <div class="tool"><span class="logo" style="--c:#0176d3"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#settings"/></svg></span>Administration</div>
+   </div>
+   <div class="card"><h3>Données et IA</h3>
+    <div class="tool"><span class="logo" style="--c:#032d60"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#bot"/></svg></span>Agentforce</div>
+    <div class="tool"><span class="logo" style="--c:#032d60"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#database"/></svg></span>Data 360</div>
+    <div class="tool"><span class="logo" style="--c:#032d60"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#headset"/></svg></span>CX Cloud</div>
+    <div class="tool"><span class="logo" style="--c:#D97757"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#claude"/></svg></span>Claude</div>
+   </div>
+   <div class="card"><h3>Intégration</h3>
+    <div class="tool"><span class="logo"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#plug"/></svg></span>API REST</div>
+    <div class="tool"><span class="logo" style="--c:#4285F4"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#googlecloud"/></svg></span>Cloud Functions</div>
+    <div class="tool"><span class="logo" style="--c:#FF6D70"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#talend"/></svg></span>Talend</div>
+    <div class="tool"><span class="logo"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#pen-line"/></svg></span>Yousign</div>
+    <div class="tool"><span class="logo"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#receipt"/></svg></span>Sofacto</div>
+   </div>
+   <div class="card"><h3>Développement</h3>
+    <div class="tool"><span class="logo" style="--c:#3178C6"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#typescript"/></svg></span>TypeScript</div>
+    <div class="tool"><span class="logo" style="--c:#F7DF1E;--f:#000"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#javascript"/></svg></span>JavaScript</div>
+    <div class="tool"><span class="logo" style="--c:#777BB4"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#php"/></svg></span>PHP</div>
+    <div class="tool"><span class="logo"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#network"/></svg></span>Modèle de données</div>
+   </div>
+   <div class="card"><h3>CI/CD</h3>
+    <div class="tool"><span class="logo" style="--c:#181717"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#github"/></svg></span>GitHub</div>
+    <div class="tool"><span class="logo" style="--c:#F03C2E"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#git"/></svg></span>Git</div>
+    <div class="tool"><span class="logo" style="--c:#FC6D26"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#gitlab"/></svg></span>GitLab</div>
+    <div class="tool"><span class="logo"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#shield-check"/></svg></span>Conformité SOX</div>
+   </div>
+  </div>
+ </section>
+
+ <section id="livraison">
+  <p class="kicker mono">delivery.lifecycle</p>
+  <div class="title"><h2>Du besoin à la production</h2><span class="status mono">✓ déployé</span></div>
+  <p class="intro">Ma façon de mener un sujet Salesforce, de la conception à la mise en production.</p>
+  <div class="steps">
+   <article class="card"><div class="step-head"><span class="num mono">01</span><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#clipboard-list"/></svg></div><h3>Conception et specs</h3><p>Conception technique et spécifications, en partant du standard avant le spécifique.</p></article>
+   <article class="card"><div class="step-head"><span class="num mono">02</span><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#calculator"/></svg></div><h3>Chiffrage</h3><p>Estimation de la charge et découpage du travail pour l’équipe.</p></article>
+   <article class="card"><div class="step-head"><span class="num mono">03</span><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#code"/></svg></div><h3>Développement</h3><p>Apex, LWC, Flow, API TypeScript / JavaScript et intégrations (Yousign, Sofacto, Google Cloud Functions).</p></article>
+   <article class="card"><div class="step-head"><span class="num mono">04</span><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#git-pull-request"/></svg></div><h3>Revue de code</h3><p>Revues systématiques et suivi de la qualité du code.</p></article>
+   <article class="card"><div class="step-head"><span class="num mono">05</span><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#shield-check"/></svg></div><h3>CI/CD et sandboxes</h3><p>Pipelines GitHub conformes SOX, contrôle de l’intégrité des packages, gestion des sandboxes.</p></article>
+   <article class="card"><div class="step-head"><span class="num mono">06</span><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#rocket"/></svg></div><h3>Mise en production</h3><p>Déploiement, go-live et suivi après la mise en production.</p></article>
+  </div>
+ </section>
+
+ <section id="parcours">
+  <p class="kicker mono">experience.log</p>
+  <div class="title"><h2>Parcours</h2><span class="status mono">✓ passed</span></div>
+  <p class="intro">De développeur à Lead Dev : Saint-Gobain, DXC Technology, Capgemini, puis HomeServe depuis avril 2024.</p>
+  <div class="numbers">
+   <div class="card"><b>~20 devs</b><p>formés à l’usage de l’IA au quotidien</p></div>
+   <div class="card"><b>8 mois</b><p>de migration Talend entre deux orgs de production</p></div>
+   <div class="card"><b>6 → 10</b><p>devs encadrés, de l’équipe Salesforce à l’équipe mixte</p></div>
+   <div class="card"><b>1 clic</b><p>pour résilier les contrats éligibles</p></div>
+  </div>
+  <div class="timeline">
+   <article class="card job">
+    <div class="job-head"><div><span class="ref mono">experience</span><h3>Lead Dev · HomeServe Membership</h3><p class="org">HomeServe France, Lyon · équipe de 10 devs : Salesforce, back-end, front-end, data / IA, téléphonie</p></div><span class="date">Janv. 2026 – aujourd’hui</span></div>
+    <div class="tags mono"><span class="tag">Agentforce</span><span class="tag">Data 360</span><span class="tag">CX Cloud</span><span class="tag">TypeScript</span><span class="tag">PHP</span><span class="tag">GitHub</span><span class="tag">Claude</span></div>
+    <ul>
+     <li>Automatisation des interactions entre clients et conseillers
+      <ul>
+       <li>Outil de segmentation via Data 360</li>
+       <li>Suivi complet et historisé des interventions sur l’espace client</li>
+       <li>Résiliation en un clic des contrats éligibles</li>
+       <li>CX Cloud via Omni-Channel pour profiter des outils IA de Salesforce</li>
+       <li>Coworker, connecté à notre base de connaissances interne Mayday (centralisation des outils)</li>
+       <li>Résumés à froid pour avoir une vue 360 de la situation du client</li>
+      </ul></li>
+     <li>API : développement et gestion en TypeScript / JavaScript</li>
+     <li>Espace client en PHP</li>
+     <li>Outillage : optimisation de l’utilisation de Claude via des skills et des plugins</li>
+     <li>GitHub : optimisation de la CI/CD pour respecter la réglementation SOX et mieux contrôler l’intégrité des packages</li>
+    </ul>
+   </article>
+   <article class="card job">
+    <div class="job-head"><div><span class="ref mono">experience</span><h3>Lead Dev Salesforce · HomeServe Energy Services</h3><p class="org">HomeServe France, Lyon · équipe de 6 devs Salesforce</p></div><span class="date">Avr. 2024 – déc. 2025</span></div>
+    <div class="tags mono"><span class="tag">Apex</span><span class="tag">LWC</span><span class="tag">Flow</span><span class="tag">Service Cloud</span><span class="tag">FSL</span><span class="tag">Yousign</span><span class="tag">Sofacto</span><span class="tag">GCP Functions</span></div>
+    <ul>
+     <li>Refonte de l’org : plus de 70 % du code nettoyé ou réécrit, passage à une approche « standard first »</li>
+     <li>Simplification du modèle de données</li>
+     <li>Vente de contrats : signature électronique (Yousign) et prélèvement automatique</li>
+     <li>Gestion des mandats de prélèvement en autonomie par les clients</li>
+     <li>Mise en place de la CI/CD sur GitHub (from scratch) après migration depuis GitLab, du process de déploiement et du suivi de la qualité du code</li>
+     <li>Conception technique, specs, chiffrage et revues de code</li>
+     <li>Gestion des sandboxes et des mises en production</li>
+     <li>Étude comparative des modèles d’IA pour le dev Salesforce, puis formation d’une vingtaine de devs de l’entreprise à leur usage au quotidien</li>
+    </ul>
+   </article>
+   <article class="card job">
+    <div class="job-head"><div><span class="ref mono">experience</span><h3>Tech Lead · Référent technique Salesforce</h3><p class="org">Capgemini, Lyon · centre de services Salesforce, TMA et projets multi-clients</p></div><span class="date">Janv. 2021 – avr. 2024</span></div>
+    <div class="tags mono"><span class="tag">Apex</span><span class="tag">Lightning</span><span class="tag">Talend</span><span class="tag">Git</span></div>
+    <ul>
+     <li>Référent technique du centre de services : conseil aux équipes, appui à la TMA sur les sujets complexes</li>
+     <li>Responsable d’application pour Séché : maintenance, évolutions, suivi des SLA et points clients réguliers</li>
+     <li>Migration de données entre deux orgs Salesforce de production avec Talend (8 mois) : architecture, développement des jobs, préparation du go-live et reprise du delta</li>
+     <li>Refonte des automatisations chez plusieurs clients pour réduire la latence et la consommation de ressources</li>
+     <li>Création d’un outil de ticketing sur Salesforce avec calcul des SLA, et de composants Lightning réutilisés par les équipes TMA</li>
+     <li>Déploiements automatisés avec Git, gestion des versions sur 2 projets, accueil et formation des nouvelles recrues</li>
+    </ul>
+   </article>
+   <article class="card job">
+    <div class="job-head"><div><span class="ref mono">experience</span><h3>Consultant Salesforce · DXC Technology</h3><p class="org">Paris · client RCI Bank (Renault et Nissan)</p></div><span class="date">Févr. 2020 – août 2020</span></div>
+    <div class="tags mono"><span class="tag">API</span><span class="tag">webMethods</span><span class="tag">Zuora</span></div>
+    <ul>
+     <li>Développement d’API et de web services pour les échanges avec les partenaires, dont des appels asynchrones vers webMethods</li>
+     <li>Gestion des erreurs et suivi des traitements : objet de reporting, alertes e-mail, relance manuelle</li>
+     <li>POC interne : synchronisation Zuora / Salesforce et intégration à une communauté Salesforce</li>
+    </ul>
+   </article>
+   <article class="card job">
+    <div class="job-head"><div><span class="ref mono">experience</span><h3>Full Stack Developer · Saint-Gobain</h3><p class="org">Conflans-Sainte-Honorine</p></div><span class="date">Juin 2019 – sept. 2019</span></div>
+    <div class="tags mono"><span class="tag">VBA</span></div>
+    <ul><li>Développement en VBA avancé d’un programme de reporting sur chaque ligne de production du site</li></ul>
+   </article>
+  </div>
+ </section>
+
+ <section id="formation">
+  <p class="kicker mono">education</p>
+  <div class="title"><h2>Formation</h2></div>
+  <p class="intro">Ingénieur Arts et Métiers, double diplôme entre l’ENSAM Meknès et Arts et Métiers ParisTech.</p>
+  <div class="edu">
+   <article class="card"><span class="date">2018 – 2020</span><h3><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#graduation-cap"/></svg>Génie des systèmes d’information (Bac +6)</h3><p>Arts et Métiers ParisTech, Paris · double diplôme ingénieur en convention avec l’ENSAM Meknès</p></article>
+   <article class="card"><span class="date">2016 – 2018</span><h3><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#graduation-cap"/></svg>Génie industriel (Bac +4)</h3><p>Arts et Métiers, Meknès</p></article>
+   <article class="card"><span class="date">2014 – 2016</span><h3><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#graduation-cap"/></svg>Classes préparatoires intégrées (Bac +2)</h3><p>Arts et Métiers, Meknès</p></article>
+  </div>
+ </section>
+
+ <section id="contact" class="contact">
+  <p class="kicker mono">contact</p>
+  <h2>On en parle ?</h2>
+  <p>Décines-Charpieu (Lyon) · Permis B et A2 · Français, anglais. En dehors du code : gaming, design et motion design, cuisine, vélo, moto.</p>
+  <div class="actions">
+   <a class="big" href="mailto:amine.idrissi.taghki@gmail.com"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#mail"/></svg>amine.idrissi.taghki@gmail.com</a>
+   <a class="pill" href="cv.html">Voir le CV une page<svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#arrow-up-right"/></svg></a>
+  </div>
+ </section>
+</main>
+<footer>Mohammed Amine IDRISSI TAGHKI · Lead Dev Salesforce · Lyon</footer>
+<script>
+document.getElementById('theme').addEventListener('click',()=>{const r=document.documentElement;r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('theme',r.dataset.theme)}catch(e){}});
+</script>
+</body>
+</html>

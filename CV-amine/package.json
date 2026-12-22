@@ -1,0 +1,19 @@
+{
+  "name": "cv-amine",
+  "private": true,
+  "description": "Portfolio et CV HTML, tests Playwright",
+  "type": "module",
+  "scripts": {
+    "serve": "node tools/serve.mjs",
+    "test": "playwright test",
+    "pdf": "node tools/pdf.mjs",
+    "build:icons": "node tools/build-icons.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.0",
+    "@playwright/test": "^1.50.0",
+    "lucide-static": "^1.95.0",
+    "pdfjs-dist": "^4.10.38",
+    "simple-icons": "^16.41.0"
+  }
+}

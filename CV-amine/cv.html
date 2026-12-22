@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<title>CV — Mohammed Amine IDRISSI TAGHKI — Lead Dev Salesforce</title>
+<meta name="description" content="CV de Mohammed Amine IDRISSI TAGHKI : Lead Dev Salesforce, près de 6 ans d’expérience chez Capgemini puis HomeServe. Agentforce, Data 360, CX Cloud. Certifié Platform Developer I et JavaScript Developer I.">
+<style>
+@page{size:A4;margin:0}
+:root{--ink:#0f1b2d;--text:#1e293b;--muted:#475569;--accent:#14b8a6;--accent-dark:#0f766e;--line:#d5e3ea;--night:#0f1b2d;--night-line:#27405f;--teal-light:#5eead4}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-family:Ubuntu,Arial,sans-serif;font-size:8.3pt;line-height:1.38;color:var(--text);background:#e2e8f0;font-variant-ligatures:none;font-feature-settings:"liga" 0,"clig" 0}
+a{color:inherit;text-decoration:none}
+a:hover{color:var(--accent-dark);text-decoration:underline}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent-dark);outline-offset:2px;border-radius:1mm}
+.toolbar{max-width:210mm;margin:0 auto;padding:14px 8px 0;display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;align-items:center}
+.toolbar a,.toolbar button{font:500 13px/1 Ubuntu,system-ui,sans-serif;border:1px solid #cbd5e1;background:#fff;color:var(--ink);border-radius:10px;padding:10px 14px;cursor:pointer}
+.toolbar .primary{background:var(--accent-dark);border-color:var(--accent-dark);color:#fff}
+.toolbar-hint{color:#475569;font-size:11px}
+@media screen and (prefers-color-scheme:dark){body{background:#0b1424}.toolbar a,.toolbar button{background:#111d31;border-color:#1f2e47;color:#e8eef7}.toolbar .primary{background:#2dd4bf;border-color:#2dd4bf;color:#0b1424}.toolbar-hint{color:#94a3b8}}
+.page{width:210mm;height:297mm;margin:14px auto;background:#fff;display:flex;overflow:hidden;box-shadow:0 10px 30px rgba(15,23,42,.18);border-top:2mm solid var(--accent)}
+/* .main vient avant .side dans le code (ordre de lecture ATS) ; order la replace à gauche */
+.side{order:-1;width:66mm;background:var(--night);color:#e2e8f0;padding:8mm 6mm 7mm 7.5mm}
+.main{width:144mm;padding:8mm 8.5mm 7mm 7.5mm}
+.photo{width:100%;height:46mm;border-radius:4mm;overflow:hidden;margin-bottom:4mm;background:var(--night-line)}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
+h2{font-weight:700;color:var(--accent-dark);border-bottom:1.2px solid var(--accent);padding-bottom:.8mm}
+.side h2{font-size:8.5pt;margin:3.8mm 0 1.5mm;color:var(--teal-light);border-color:var(--night-line)}
+.side a:hover{color:var(--teal-light)}
+.side p,.side li{font-size:7.9pt;line-height:1.4}
+.side ul{list-style:none}
+.side li{margin-bottom:.9mm}
+.contact-list li{display:flex;align-items:flex-start;gap:1.5mm;overflow-wrap:anywhere}
+.ico{width:3.2mm;height:3.2mm;flex:none;color:var(--teal-light);margin-top:.2mm}
+.label{font-weight:700;color:#fff;font-size:7.7pt;margin:1.8mm 0 .7mm}
+.chip{display:inline-flex;align-items:center;gap:1mm;background:#1a2b42;border:1px solid var(--night-line);border-radius:99px;padding:.5mm 2mm .5mm 1.5mm;margin:0 .8mm 1mm 0;font-size:7.3pt;font-weight:500;color:#f1f5f9}
+.chip .i{width:2.8mm;height:2.8mm;flex:none;color:var(--teal-light)}
+.name{font-size:18pt;font-weight:700;line-height:1.08;letter-spacing:-.02em;color:var(--ink)}
+.name span{color:var(--accent-dark)}
+.role{font-size:10.5pt;font-weight:700;margin-top:1.4mm;color:var(--text)}
+.sub{font-size:8.2pt;color:var(--muted);margin-top:.8mm}
+.profile{margin-top:3mm;font-size:8.5pt;line-height:1.48}
+.kpis{display:flex;margin:3mm -1mm 0}
+.kpi{flex:1;margin:0 1mm;border:1px solid var(--line);border-radius:2.5mm;padding:1.6mm 2mm;background:#f0fdfa}
+.kpi b{display:block;font-size:11.5pt;font-weight:700;color:var(--accent-dark);line-height:1.15;white-space:nowrap}
+.kpi span{display:block;font-size:6.8pt;line-height:1.25;color:var(--muted);margin-top:.3mm}
+.main h2{font-size:9.5pt;margin:4mm 0 2mm}
+.job{margin-bottom:2.6mm;break-inside:avoid}
+.job-head{display:flex;justify-content:space-between;align-items:baseline}
+.job-head h3{font-size:9.1pt;font-weight:700;color:var(--ink)}
+.date{font-size:7.7pt;font-weight:500;color:var(--accent-dark);white-space:nowrap;margin-left:3mm}
+.org{font-size:8pt;color:var(--muted);margin-top:.2mm}
+.job ul,.plain ul{list-style:none;margin-top:1mm}
+.job li,.plain li{position:relative;padding-left:3.2mm;margin-bottom:.7mm;font-size:8.1pt}
+.job li:before,.plain li:before{content:'';position:absolute;left:0;top:1.6mm;width:1.4mm;height:1.4mm;border-radius:50%;background:var(--accent)}
+.env{font-size:7.5pt;color:var(--muted);font-style:italic;margin-top:.6mm}
+@media print{html,body{width:210mm;height:297mm;overflow:hidden;margin:0!important;padding:0!important}body{background:#fff}.toolbar{display:none}.page{zoom:1!important;margin:0;box-shadow:none;break-after:avoid}}
+</style>
+</head>
+<body>
+<div class="toolbar">
+ <a class="primary" href="cv.pdf" download>Exporter&nbsp;en&nbsp;PDF</a>
+ <button type="button" onclick="window.print()">Imprimer</button>
+ <span class="toolbar-hint">Dans l’impression, choisissez « Enregistrer au format PDF ».</span>
+ <a href="./">Voir le portfolio</a>
+</div>
+<main class="page" id="page">
+<section class="main">
+ <h1 class="name">Mohammed Amine <span>IDRISSI TAGHKI</span></h1>
+ <p class="role">Lead Dev Salesforce · Agentforce · Data 360 · CX Cloud</p>
+ <p class="sub">HomeServe France · Lyon</p>
+ <p class="profile">Lead dev Salesforce avec près de 6 ans d’expérience, chez Capgemini puis HomeServe. J’encadre aujourd’hui 10 devs (Salesforce, back-end, front-end, data / IA, téléphonie). Avant ça, j’ai mené la refonte d’une org Salesforce, avec plus de 70 % du code nettoyé ou réécrit. En ce moment, je travaille surtout sur Agentforce, Data 360 et CX Cloud. J’ai aussi formé une vingtaine de devs Salesforce à l’usage de l’IA.</p>
+ <div class="kpis">
+  <div class="kpi"><b>~6 ans</b><span>d’expérience Salesforce</span></div>
+  <div class="kpi"><b>10 devs</b><span>encadrés aujourd’hui</span></div>
+  <div class="kpi"><b>70 %+</b><span>du code d’une org refondu</span></div>
+  <div class="kpi"><b>~20 devs</b><span>formés à l’IA</span></div>
+ </div>
+ <h2>Expérience</h2>
+ <div class="job"><div class="job-head"><h3>Lead Dev Salesforce · HomeServe Membership</h3><span class="date">Janv. 2026 – aujourd’hui</span></div>
+  <p class="org">HomeServe France, Lyon · équipe de 10 devs : Salesforce, back-end, front-end, data / IA, téléphonie</p>
+  <ul>
+   <li>Automatisation des interactions clients / conseillers : segmentation via Data 360, suivi historisé des interventions dans l’espace client, résiliation en un clic des contrats éligibles.</li>
+   <li>Mise en place de CX Cloud via Omni-Channel ; activation de Coworker, connecté à la base de connaissances Mayday, et des résumés à froid pour une vue 360 du client.</li>
+   <li>API en TypeScript / JavaScript ; espace client en PHP ; optimisation de l’usage de Claude (skills, plugins).</li>
+   <li>CI/CD GitHub conforme à la réglementation SOX, avec contrôle de l’intégrité des packages.</li>
+  </ul>
+  <p class="env">Salesforce, Agentforce, Data 360, CX Cloud (Genesys), TypeScript, JavaScript, PHP, GitHub, Claude</p></div>
+ <div class="job"><div class="job-head"><h3>Lead Dev Salesforce · HomeServe Energy Services</h3><span class="date">Avr. 2024 – déc. 2025</span></div>
+  <p class="org">HomeServe France, Lyon · équipe de 6 devs Salesforce</p>
+  <ul>
+   <li>Refonte de l’org : plus de 70 % du code nettoyé ou réécrit, approche « standard first », modèle de données simplifié.</li>
+   <li>Vente de contrats avec signature électronique (Yousign) et prélèvement automatique ; mandats gérés en autonomie par les clients.</li>
+   <li>CI/CD GitHub mise en place from scratch après migration depuis GitLab : déploiements, qualité du code, sandboxes et mises en production.</li>
+   <li>Conception technique, specs, chiffrage et revues de code.</li>
+   <li>Étude comparative des modèles d’IA pour le dev Salesforce, puis formation d’une vingtaine de devs à leur usage.</li>
+  </ul>
+  <p class="env">Apex, LWC, Flow, Service Cloud, Field Service (FSL), Sofacto, Yousign, Google Cloud Functions, GitHub</p></div>
+ <div class="job"><div class="job-head"><h3>Tech Lead · Référent technique Salesforce</h3><span class="date">Janv. 2021 – avr. 2024</span></div>
+  <p class="org">Capgemini, Lyon · centre de services Salesforce, TMA et projets multi-clients</p>
+  <ul>
+   <li>Référent technique du centre de services ; responsable d’application pour Séché (maintenance, évolutions, SLA).</li>
+   <li>Migration de données entre deux orgs de production avec Talend (8 mois) : architecture, jobs, go-live, reprise du delta.</li>
+   <li>Refonte d’automatisations pour réduire latence et consommation ; outil de ticketing avec calcul des SLA et composants Lightning réutilisés.</li>
+   <li>Déploiements automatisés avec Git, versions sur 2 projets, formation des nouvelles recrues.</li>
+  </ul>
+  <p class="env">Apex, composants Lightning, Talend, Git</p></div>
+ <div class="job"><div class="job-head"><h3>Consultant Salesforce</h3><span class="date">Févr. 2020 – août 2020</span></div>
+  <p class="org">DXC Technology, Paris · client RCI Bank (Renault et Nissan)</p>
+  <ul>
+   <li>API et web services partenaires (appels asynchrones vers webMethods), suivi des erreurs et alertes ; POC Zuora / Salesforce.</li>
+  </ul></div>
+ <div class="job"><div class="job-head"><h3>Full Stack Developer</h3><span class="date">Juin 2019 – sept. 2019</span></div>
+  <p class="org">Saint-Gobain, Conflans-Sainte-Honorine</p>
+  <ul><li>VBA avancé : programme de reporting pour chaque ligne de production du site.</li></ul></div>
+ <h2>Formation</h2>
+ <div class="plain"><ul>
+  <li><b>Ingénieur en Génie des systèmes d’information (Bac +6)</b>, Arts et Métiers ParisTech · 2018–2020 · double diplôme avec l’ENSAM Meknès</li>
+  <li><b>Génie industriel (Bac +4)</b>, Arts et Métiers, Meknès · 2016–2018</li>
+  <li><b>Classes préparatoires intégrées (Bac +2)</b>, Arts et Métiers, Meknès · 2014–2016</li>
+ </ul></div>
+</section>
+<aside class="side">
+ <div class="photo"><img src="assets/img/photo.jpg" alt="Portrait de Mohammed Amine IDRISSI TAGHKI"></div>
+ <h2>Contact</h2>
+ <ul class="contact-list">
+  <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><a href="mailto:amine.idrissi.taghki@gmail.com">amine.idrissi.taghki@gmail.com</a></li>
+  <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Décines-Charpieu (Lyon)</span></li>
+  <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h4M6 14h8"/></svg><span>Permis B et A2</span></li>
+ </ul>
+ <h2>Certifications</h2>
+ <ul><li><b>Salesforce Platform Developer I</b></li><li><b>Salesforce JavaScript Developer I</b></li></ul>
+ <h2>Compétences</h2>
+ <p class="label">Salesforce</p>
+ <div><span class="chip"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#cloud"/></svg>Développement Salesforce</span><span class="chip"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#code"/></svg>Apex</span><span class="chip"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#component"/></svg>LWC</span><span class="chip"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#workflow"/></svg>Flow</span><span class="chip"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#settings"/></svg>Administration</span><span class="chip"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#bot"/></svg>Agentforce</span><span class="chip"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#database"/></svg>Data 360 (Data Cloud)</span><span class="chip"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#headset"/></svg>CX Cloud (Genesys)</span><span class="chip"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#life-buoy"/></svg>Service Cloud</span><span class="chip"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#wrench"/></svg>Field Service</span></div>
+ <p class="label">Architecture et intégration</p>
+ <div><span class="chip"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#network"/></svg>Architecture et modèle de données</span><span class="chip"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#plug"/></svg>API REST</span><span class="chip"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#pen-line"/></svg>Yousign</span><span class="chip"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#receipt"/></svg>Sofacto</span><span class="chip"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#googlecloud"/></svg>Google Cloud Functions</span><span class="chip"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#talend"/></svg>Talend</span></div>
+ <p class="label">Dev, CI/CD et IA</p>
+ <div><span class="chip"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#typescript"/></svg>TypeScript / JavaScript</span><span class="chip"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#php"/></svg>PHP</span><span class="chip"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#github"/></svg>CI/CD GitHub et conformité SOX</span><span class="chip"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#claude"/></svg>IA pour le dev (Claude, skills, plugins)</span></div>
+ <h2>Langues</h2>
+ <ul><li>Français</li><li>Anglais</li></ul>
+ <h2>Centres d’intérêt</h2>
+ <p>Gaming · Design et motion design · Cuisine · Vélo · Moto</p>
+</aside>
+</main>
+<script>
+(function(){var p=document.getElementById('page');function fit(){if(matchMedia('print').matches)return;var w=window.innerWidth-16,full=794;p.style.zoom=w<full?(w/full):1}fit();addEventListener('resize',fit);addEventListener('beforeprint',function(){p.style.zoom=1});addEventListener('afterprint',fit)})();
+if(new URLSearchParams(location.search).get('print')==='1')addEventListener('load',function(){window.print()},{once:true});
+</script>
+</body>
+</html>
