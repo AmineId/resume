@@ -1,5 +1,5 @@
 {
-  "name": "cv-amine",
+  "name": "resume",
   "private": true,
   "description": "Portfolio et CV HTML, tests Playwright",
   "type": "module",

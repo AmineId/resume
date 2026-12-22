@@ -1,5 +1,5 @@
 // Génère cv.pdf à partir de cv.html et vérifie qu'il tient sur UNE page.
-// Usage (dans CV-amine/) : npm run pdf
+// Usage : npm run pdf
 // Utilise Google Chrome s'il est installé (polices Windows),
 // sinon le Chromium de Playwright.
 import { chromium } from '@playwright/test';

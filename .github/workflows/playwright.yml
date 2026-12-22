@@ -10,9 +10,6 @@ jobs:
   test:
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    defaults:
-      run:
-        working-directory: CV-amine
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -25,5 +22,5 @@ jobs:
         if: ${{ !cancelled() }}
         with:
           name: playwright-report
-          path: CV-amine/playwright-report/
+          path: playwright-report/
           retention-days: 14
