@@ -10,10 +10,10 @@ try {
   catch { console.warn('Chrome introuvable : utilisation de Chromium.'); browser = await chromium.launch(); }
   const page = await browser.newPage();
   await page.goto(new URL('../cv.html', import.meta.url).href);
-  const polices = await page.evaluate(() => document.fonts.ready.then((f) => [...f].filter((p) => p.family.includes('CV') && p.status !== 'loaded').length));
+  const polices = await page.evaluate(() => document.fonts.ready.then((f) => [...f].filter((p) => p.status === 'error').length));
   if (polices) throw new Error(`${polices} police(s) du CV non chargée(s) : voir assets/css/fonts.css.`);
   await page.emulateMedia({ media: 'print' });
-  const over = await page.locator('#page').evaluate((el) => el.scrollHeight - el.clientHeight);
+  const over = await page.evaluate(() => Math.max(...[...document.querySelectorAll('#page, #page .side, #page .main')].map((el) => el.scrollHeight - el.clientHeight)));
   if (over > 1) throw new Error(`Le contenu déborde de la page A4 (${over} px) : raccourcissez le texte.`);
   await page.pdf({ path: 'cv.pdf', format: 'A4', printBackground: true, preferCSSPageSize: true, tagged: true });
   const pdfjs = await import('pdfjs-dist/legacy/build/pdf.mjs');

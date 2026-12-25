@@ -61,7 +61,8 @@ test.describe('impression', () => {
 
   test('le contenu ne déborde pas de la page A4', async ({ page }) => {
     await page.evaluate(() => document.fonts.ready);
-    expect(await page.locator('#page').evaluate((el) => el.scrollHeight - el.clientHeight)).toBeLessThanOrEqual(1);
+    expect(await page.evaluate(() => [...document.querySelectorAll('#page, #page .side, #page .main')].map((el) => el.scrollHeight - el.clientHeight).filter((d) => d > 1))).toEqual([]);
+    expect(await page.locator('#page .side, #page .main').count()).toBe(2);
   });
 
   test('la barre d’outils n’apparaît pas', async ({ page }) => {

@@ -20,16 +20,9 @@ tools/                             Serveur local, génération du PDF et des ic�
 ## Principes
 
 - **Autonome** : aucune ressource externe (CDN, Google Fonts…) ; tout est dans `assets/`.
-- **Une page A4, lisible par les ATS** : vrai texte et vraies polices, même ordre dans le code, à l'écran et dans le PDF, ligatures désactivées.
+- **Une page A4, lisible par les ATS** : vrai texte, ordre de lecture logique dans le code, ligatures désactivées.
 - **Testé** sur Chrome, Firefox, Safari, iPhone, Android et iPad, avec contrôle d’accessibilité WCAG (axe-core).
 - **Pas de téléphone ni d’adresse postale** en ligne : seul l’e-mail est publié.
-
-## Design : un roadbook de rallye
-
-- Quatre feutres, quatre sujets : `a` Architecture (bleu), `e` Équipe (jaune), `i` Données et IA (rose), `l` Livraison (vert).
-  Pour surligner un passage : `<mark class="i">…</mark>`.
-- Paysages, schémas et moto sont des SVG écrits dans les pages ; les couleurs sont au début de chaque `<style>`.
-- Polices : Anybody (titres) et Archivo (texte). `cv.html` utilise des coupes fixes (`*-cv-*.woff2`) : Chrome n'intègre pas une police variable comme une vraie police dans un PDF.
 
 ## Commandes
 
@@ -43,3 +36,5 @@ npm run build:icons # régénère assets/img/icons.svg (Simple Icons CC0, Lucide
 ```
 
 Après une modification de `cv.html`, relancer `npm run pdf` puis commiter `cv.pdf` (un test compare les deux).
+
+Les animations sont dans `assets/js/animations.js` ; les outils utilisés par mission (vue « En orbite ») y sont listés dans `MISSIONS`.

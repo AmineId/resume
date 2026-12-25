@@ -38,31 +38,50 @@ test('le bouton clair/sombre bascule le thème et le mémorise', async ({ page }
   await page.emulateMedia({ colorScheme: 'light' });
   await page.goto('./');
   const bg = () => page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--bg').trim());
-  expect(await bg()).toBe('#fff');
+  await expect.poll(bg).toBe('#ffffff');
   await page.locator('#theme').click();
-  expect(await bg()).toBe('#0d0d10');
+  await expect.poll(bg).toBe('#0b1424');
   await page.reload();
-  expect(await bg()).toBe('#0d0d10');
+  await expect.poll(bg).toBe('#0b1424');
   await page.locator('#theme').click();
-  expect(await bg()).toBe('#fff');
+  await expect.poll(bg).toBe('#ffffff');
 });
 
-test('un feutre ne laisse surligné que son sujet', async ({ page }) => {
+test('orbite : une mission n’allume que ses outils, et la pause arrête le mouvement', async ({ page }) => {
+  await page.goto('./');
+  await page.getByRole('button', { name: 'En orbite' }).click();
+  await page.getByRole('button', { name: 'Capgemini' }).click();
+  await expect(page.locator('.noeud.on .nom')).toHaveText(['Apex', 'Talend', 'Git']);
+  await expect(page.locator('.info')).toHaveText('Capgemini : Apex, Talend, Git.');
+  const place = () => page.locator('.noeud').first().evaluate((n) => n.style.transform);
+  await page.locator('.scene').scrollIntoViewIfNeeded();
+  await page.mouse.move(0, 0); // survoler un outil fige l'orbite
+  const debut = await place();
+  await expect.poll(place).not.toBe(debut);
+  await page.getByRole('button', { name: 'Mettre en pause' }).click();
+  const arret = await place();
+  await page.waitForTimeout(300);
+  expect(await place()).toBe(arret);
+});
+
+test('chaque outil cité par une mission existe dans la liste', async ({ page }) => {
+  await page.goto('./');
+  await page.getByRole('button', { name: 'En orbite' }).click();
+  for (const b of await page.locator('.missions button[data-m]:not([data-m=""])').all()) {
+    await b.click();
+    const cites = (await page.locator('.info').textContent()).split(' : ')[1].split(', ').length;
+    await expect(page.locator('.noeud.on')).toHaveCount(cites);
+  }
+});
+
+test('tout apparaît en défilant, et rien ne bouge si le visiteur le demande', async ({ page }) => {
+  await page.goto('./');
+  await page.locator('#formation .card').last().scrollIntoViewIfNeeded();
+  await expect(page.locator('#formation .card').last()).toHaveCSS('opacity', '1');
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('./');
-  await page.locator('label.e').click();
-  const largeur = (feutre) => page.locator(`.route mark.${feutre}`).first().evaluate((m) => getComputedStyle(m).backgroundSize.split(' ')[0]);
-  await expect.poll(() => largeur('a')).toBe('0px');
-  expect(await largeur('e')).toBe('100%');
-});
-
-test('la moto prend le rond-point au lieu de couper tout droit', async ({ page }) => {
-  await page.goto('./');
-  await page.locator('.tulipe circle.v').evaluate((c) => { const b = c.getBoundingClientRect(); scrollBy({ top: b.top + b.height / 2 - innerHeight / 2, behavior: 'instant' }); });
-  await expect.poll(() => page.evaluate(() => { // distance entre la moto et le bord droit de l'anneau
-    const [moto, anneau] = ['#moto', '.tulipe circle.v'].map((s) => document.querySelector(s).getBoundingClientRect());
-    return Math.hypot(moto.left + moto.width / 2 - anneau.right, moto.top + moto.height / 2 - anneau.top - anneau.height / 2);
-  })).toBeLessThan(8);
+  await page.reload();
+  await expect(page.locator('.anime, .entre')).toHaveCount(0);
+  await expect(page.locator('.tools')).toBeVisible();
 });
 
 test('aucun défilement horizontal, du téléphone au grand écran', async ({ page }) => {
