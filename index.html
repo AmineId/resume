@@ -2,362 +2,546 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/css/fonts.css">
 <title>Mohammed Amine IDRISSI TAGHKI — Lead Dev Salesforce</title>
-<script>let t;try{t=localStorage.getItem('theme')}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')</script>
 <meta name="description" content="Portfolio de Mohammed Amine IDRISSI TAGHKI, Lead Dev Salesforce à Lyon : Agentforce, Data 360, CX Cloud, CI/CD GitHub, IA pour le développement.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/fonts.css">
+<script>let t;try{t=localStorage.getItem('theme')}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')</script>
 <style>
-:root{--bg:#ffffff;--card:#ffffff;--ink:#0f1b2d;--text:#1e293b;--muted:#475569;--accent:#14b8a6;--accent-dark:#0f766e;--soft:#f0fdfa;--chip:#f1f5f9;--line:#e2e8f0;--btn-bg:#0f1b2d;--btn-fg:#fff;--sf:#0176d3}
-:root[data-theme=dark]{--bg:#0b1424;--card:#0f1b2d;--ink:#e8eef7;--text:#cbd5e1;--muted:#94a3b8;--accent:#2dd4bf;--accent-dark:#5eead4;--soft:rgba(45,212,191,.1);--chip:#16233a;--line:#1f2e47;--btn-bg:#2dd4bf;--btn-fg:#0b1424}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{font:400 16px/1.7 Ubuntu,system-ui,sans-serif;background:var(--bg);color:var(--text)}
-h1,h2,h3{color:var(--ink);font-weight:700}
-.mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-weight:500}
-a{color:var(--accent-dark)}
-a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:10px}
-.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
-.i{width:18px;height:18px;flex:none}
+/* Le site est un roadbook de rallye : papier, encre noire, quatre feutres fluo. Un feutre = un domaine. */
+:root{color-scheme:light;--bg:#fff;--ink:#111;--soft:#4b4b48;--a:#7fdcff;--e:#f6f13a;--i:#ff9ad2;--l:#8df08a;--rouge:#c8102e;--op:.72;
+ --c1:190px;--c2:220px;--tw:200px;--edge:max(16px,(100% - 1240px)/2);--redge:var(--edge);--rx:calc(var(--c1) + var(--c2)/2 + 3px);--k:1}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0d0d10;--ink:#f4f4ef;--soft:#b9b9b2;--rouge:#ff7a6b;--op:.94}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{font:400 17px/1.55 Archivo,system-ui,sans-serif;background:var(--bg);color:var(--ink);overflow-x:clip}
+h1,h2,h3,.num,.date b{font-family:Anybody,'Arial Black',system-ui,sans-serif;font-weight:900;line-height:1.05}
+h2{font-stretch:135%;font-size:clamp(22px,6.6vw,46px);letter-spacing:-.02em;text-wrap:balance}
+h3{font-stretch:112%;font-weight:800;font-size:clamp(20px,1.7vw,23px);letter-spacing:-.01em;text-wrap:balance}
+ul,ol{list-style:none}
+a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.wrap{padding-inline:var(--edge)}
+.skip{position:absolute;left:16px;top:-80px;z-index:30;background:var(--ink);color:var(--bg);padding:12px 18px}
+.skip:focus{top:12px}
 
-/* en-tête */
-header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
-.brand{font-weight:700;color:var(--ink);text-decoration:none;letter-spacing:.35em;font-size:15px}
-nav{display:flex;gap:30px}
-nav a{color:var(--text);text-decoration:none;font-size:15.5px;transition:color .2s}
-nav a:hover{color:var(--accent-dark)}
-@media (max-width:860px){nav{display:none}}
-.head-right{display:flex;gap:8px;align-items:center}
-.pill{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:99px;border:1.5px solid var(--ink);color:var(--ink);font-weight:500;font-size:14.5px;text-decoration:none;transition:background-color .2s,color .2s}
-.pill:hover{background:var(--ink);color:var(--bg)}
-.pill .i{width:16px;height:16px}
-.round{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:border-color .2s}
-.round:hover{border-color:var(--accent)}
-.theme .moon,:root[data-theme=dark] .theme .sun{display:none}
-:root[data-theme=dark] .theme .moon{display:block}
+/* feutres */
+.a{--c:var(--a)}.e{--c:var(--e)}.i{--c:var(--i)}.l{--c:var(--l)}
+mark{color:#111;padding:.06em .14em;margin:0 -.14em;background:linear-gradient(103deg,#0000 .1em,var(--c) .16em calc(100% - .16em),#0000 calc(100% - .1em)) 0 50%/100% 100% no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-size .5s cubic-bezier(.3,.7,.2,1),color .25s}
+.hl{fill:none;stroke:var(--c);stroke-opacity:var(--op);transition:opacity .4s}
 
-/* hero */
-.hero{display:grid;grid-template-columns:1fr 350px;gap:24px 64px;padding:64px 0 72px}
-.eyebrow{font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-h1{line-height:.98;letter-spacing:-.035em;margin:18px 0 34px;font-size:clamp(46px,6.4vw,86px)}
-h1 span{display:block;font-weight:300}
-.tagline{font-size:clamp(19px,2vw,25px);line-height:1.45;color:var(--muted);max-width:660px}
-.tagline b{color:var(--ink);font-weight:500}
-.figures{display:grid;grid-template-columns:repeat(4,1fr);margin-top:32px;border-top:1.5px solid var(--ink);max-width:720px}
-.figures div{padding:14px 18px 6px 0}
-.figures div+div{border-left:1px solid var(--line);padding-left:18px}
-.figures b{display:block;font-size:clamp(24px,2.6vw,32px);line-height:1.1;color:var(--ink);letter-spacing:-.01em}
-.figures span{font-size:14px;color:var(--muted)}
-@media (max-width:640px){.figures{grid-template-columns:repeat(2,1fr)}.figures div:nth-child(3){border-left:0;padding-left:0}}
-.actions{display:flex;flex-wrap:wrap;align-items:flex-start;gap:14px;margin-top:32px}
-.big{display:inline-flex;align-items:center;gap:12px;height:54px;padding:0 26px;border-radius:99px;background:var(--btn-bg);color:var(--btn-fg);font-weight:700;font-size:16px;text-decoration:none;transition:box-shadow .2s}
-.big:hover{box-shadow:0 0 0 5px var(--soft)}
-.icon-btn{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:500;color:var(--ink);text-decoration:none}
-.icon-btn span{width:54px;height:54px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;transition:background-color .2s,color .2s}
-.icon-btn:hover span{background:var(--ink);color:var(--bg)}
-.portrait{align-self:center}
-.portrait img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:50% 0%;border-radius:999px 999px 24px 24px}
-.portrait p{font-size:13px;color:var(--muted);text-align:right;margin-top:12px}
-@media (max-width:900px){.hero{grid-template-columns:1fr;padding-top:36px}.portrait{order:-1;max-width:170px}.portrait p{text-align:left}}
+/* barre du haut */
+header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:3px solid var(--ink)}
+header .wrap{display:flex;align-items:stretch;height:56px}
+header a{display:flex;align-items:center;font-weight:600;font-size:16px;text-decoration:none;white-space:nowrap;padding:0 18px;background:linear-gradient(var(--e) 0 0) 0 100%/0 100% no-repeat;transition:background-size .3s,color .2s}
+header a:hover,header a:focus-visible{background-size:100% 100%;color:#111}
+nav{display:flex;flex:1}
+nav a:first-child{margin-left:-18px}
+.cv{border-inline:3px solid var(--ink)}
+#theme{width:56px;border:0;border-right:3px solid var(--ink);background:none;color:inherit;cursor:pointer;display:grid;place-items:center}
+#theme svg{width:26px;height:26px}
+#theme .nuit{display:none}
+[data-theme=dark] #theme .nuit{display:block}[data-theme=dark] #theme .jour{display:none}
 
-/* sections */
-section{padding:72px 0 24px;scroll-margin-top:76px}
-.kicker{font-size:13px;color:var(--accent-dark)}
-.kicker::before{content:'// ';color:var(--muted)}
-.title{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin:10px 0 10px}
-h2{font-size:clamp(28px,3.4vw,38px);letter-spacing:-.02em;line-height:1.15}
-.status{font-size:12px;padding:3px 10px;border-radius:8px;background:var(--soft);color:var(--accent-dark);border:1px solid var(--line)}
-.intro{color:var(--muted);max-width:720px;margin-bottom:28px}
+/* ouverture */
+.hero{position:relative;display:flow-root;overflow:clip;border-bottom:3px solid var(--ink)}
+.titre{container-type:inline-size;margin:36px var(--edge) 0}
+h1{font-stretch:150%;letter-spacing:-.03em;line-height:.8;white-space:nowrap}
+h1>span{display:block;font-size:6.5cqi;margin-left:-.05em}
+h1>span+span{font-size:8.66cqi;margin:.13em 0 0 -.08em}
+.intro{max-width:560px;margin:30px var(--edge) 0}
+.role{font-weight:700;font-size:21px;line-height:1.3;text-wrap:balance}
+.intro p+p{margin-top:8px}
+.actions{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin-top:22px}
+.bouton{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;font-weight:700;text-decoration:none;color:var(--bg);background:linear-gradient(var(--e) 0 0) 0 0/0 100% no-repeat var(--ink);transition:background-size .3s,color .2s}
+.bouton:hover,.bouton:focus-visible{background-size:100% 100%;color:#111}
+.lien{font-weight:600;padding:12px 0}
+.lien:hover{text-decoration-thickness:5px}
+.paysage{position:relative;height:calc(446px*var(--k));margin-top:4px}
+.land{position:absolute;top:0;left:calc(var(--redge) + var(--rx) - 1000px*var(--k));width:calc(2640px*var(--k));height:100%;overflow:visible}
+.voie{display:none!important}
+#art .hl{stroke-width:25}
+.trait{fill:none;stroke:var(--ink);stroke-width:3.4;stroke-linejoin:round;stroke-linecap:round}
+.fin{stroke-width:2.6}
+.plein{fill:var(--ink)}
+.cimes{position:absolute;inset:auto 0 0;height:calc(446px*var(--k))}
+.cimes li{position:absolute;left:calc(var(--redge) + var(--rx) + (var(--x) - 1000)*var(--k)*1px);top:calc(var(--y)*var(--k)*1px);transform:translateX(-50%);color:#111;text-align:center;font-weight:600;font-size:15px;line-height:1.2;width:190px;padding-inline:20px}
+.cimes .num{margin-inline:-20px}
+.num{display:block;font-stretch:72%;font-size:54px;line-height:.92;white-space:nowrap}
+.cimes .plat{display:flex;align-items:center;gap:10px;text-align:left;width:max-content;padding:0}
+.cimes .plat .num{font-size:36px;margin:0}
 
-.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px 26px;transition:border-color .2s,box-shadow .2s}
-.card:hover{border-color:var(--accent);box-shadow:0 8px 28px rgba(15,27,45,.06)}
-.card .ref{font-size:12.5px;color:var(--accent-dark)}
-.card .ref::before{content:'// ';color:var(--muted)}
-.card h3{font-size:18px;margin:10px 0 8px;display:flex;align-items:center;gap:10px}
-.card h3 .i{width:22px;height:22px;color:var(--accent-dark)}
-.card p{color:var(--muted);font-size:15px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.chip{font-size:13px;font-weight:500;padding:5px 12px;border-radius:99px;border:1px solid var(--line);color:var(--ink)}
+.carte{position:absolute;z-index:2;right:var(--edge);top:300px;width:296px;background:var(--bg);border:3px solid var(--ink);transform:rotate(2.2deg)}
+.carte img{display:block;width:100%;height:236px;object-fit:cover;object-position:50% 9%;border-bottom:3px solid var(--ink)}
+.carte dl{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;padding:14px 16px 92px;font-size:15px;line-height:1.35}
+.carte dt{color:var(--soft)}.carte dd{font-weight:600}
+.tampons{position:absolute;left:-22px;bottom:-44px;display:flex}
+.trombone{position:absolute;right:30px;top:-24px;width:26px;height:66px;fill:none;stroke:var(--ink);stroke-width:3.5;stroke-linecap:round}
+.tampons li{width:112px;height:112px;border:3px solid var(--rouge);outline:2px solid var(--rouge);outline-offset:-10px;border-radius:50%;display:grid;place-content:center;text-align:center;color:var(--rouge);background:var(--bg);font-weight:700;font-size:13px;line-height:1.12;transform:rotate(-13deg)}
+.tampons li+li{transform:rotate(9deg) translate(-8px,-14px)}
 
-.expertise{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.expertise .wide{grid-column:span 2}
-@media (max-width:900px){.expertise{grid-template-columns:1fr}.expertise .wide{grid-column:auto}}
-.cert{display:flex;align-items:center;gap:14px;margin:14px 0 12px}
-.cert>span{width:52px;height:52px;border-radius:14px;background:var(--soft);display:grid;place-items:center;color:var(--accent-dark)}
-.cert>span .i{width:26px;height:26px}
-.cert b{display:block;color:var(--ink);font-size:17px}
+/* le roadbook */
+.route{display:grid;grid-template-columns:minmax(0,1fr) 186px}
+.bande{position:relative;border-left:3px solid var(--ink);border-right:3px solid var(--ink)}
+.case{display:grid;grid-template-columns:var(--c1) var(--c2) minmax(0,1fr);border-bottom:3px solid var(--ink)}
+.case>*{padding:24px 20px}
+.case>.tulipe{grid-area:1/2;padding:0;display:grid;justify-items:center;align-items:start}
+.tulipe{border-inline:3px solid var(--ink);background:linear-gradient(var(--ink) 0 0) 50% 0/calc(var(--tw)*.07) 100% no-repeat}
+.depart .tulipe{background-size:calc(var(--tw)*.07) 60px}
+.tulipe svg{display:block;width:var(--tw);height:auto;background:var(--bg);overflow:visible}
+.tulipe .hl{stroke-width:50}
+.r{fill:none;stroke:var(--ink);stroke-width:14;stroke-linejoin:round}
+.v{fill:none;stroke:var(--ink);stroke-width:5}
+.case>.notes{grid-area:1/3;padding:26px 28px 32px}
+.tete{display:grid;grid-template-columns:var(--c1) var(--c2) minmax(0,1fr);row-gap:8px;background:var(--ink);color:var(--bg)}
+.tete::before{content:'';grid-area:1/2/3/3;background:repeating-linear-gradient(var(--bg) 0 16px,#0000 0 28px) 50% 0/4px 100% no-repeat}
+.tete>*{grid-column:3;padding:0 28px}
+.tete h2{padding-top:22px}
+.tete p{max-width:74ch;padding-bottom:24px}
+.date{position:sticky;top:59px;align-self:start;display:flex;flex-direction:column;align-items:flex-start;gap:12px;font-weight:600;font-size:16px;line-height:1.2}
+.date b{font-stretch:66%;font-size:74px;line-height:.8;display:block;margin-top:8px}
+.date .fin{border:3px solid var(--ink);padding:3px 9px 4px;font-size:16px}
+.ville{border:4px solid #c8102e;border-radius:8px;background:#fff;color:#111;font-weight:700;text-transform:uppercase;font-size:15px;line-height:1.1;padding:6px 11px 5px;text-align:center;overflow-wrap:anywhere}
+.case>.cap{grid-area:1/2;align-self:start;margin:calc(var(--tw)*1.1 + 6px) calc(50% + 14px) 0 0;padding:0 0 22px 12px;text-align:right;font-size:15px;font-weight:600;line-height:1.25}
+.org{margin-top:6px;color:var(--soft)}
+.notes ul{margin-top:14px;max-width:66ch;display:grid;gap:7px}
+.notes li{padding-left:22px;position:relative}
+.notes li::before{content:'';position:absolute;left:0;top:.62em;width:10px;height:4px;background:var(--ink)}
+.notes ul ul{margin-top:7px}
+.notes .env{display:flex;flex-wrap:wrap;gap:6px 8px;margin-top:20px}
+.notes .env li{padding:3px 9px;border:2px solid var(--ink);font-size:14px;font-weight:600;line-height:1.35}
+.env li::before{content:none}
+.legende{grid-template-columns:var(--c1) var(--c2) repeat(2,minmax(0,1fr))}
+.quatre{display:grid;grid-template-columns:1fr 1fr;padding:0!important}
+.quatre>div{padding:24px 24px 28px}
+.quatre>div:nth-child(odd){border-right:3px solid var(--ink)}
+.quatre>div:nth-child(-n+2){border-bottom:3px solid var(--ink)}
+.quatre p{margin-top:10px}
+.legende h2{font-stretch:100%;font-size:27px;letter-spacing:-.01em}
+.legende h2+p{margin-top:14px;font-size:16px;line-height:1.45}
 
-.tools{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
-@media (max-width:1000px){.tools{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:560px){.tools{grid-template-columns:1fr}}
-.tools .card{padding:18px}
-.tools h3{font-size:15.5px;margin:0 0 12px}
-.tool{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:var(--chip);margin-bottom:8px;font-size:14.5px;font-weight:500;color:var(--ink)}
-.logo{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;flex:none;background:var(--c,#0f766e);color:var(--f,#fff)}
-.logo .i{width:17px;height:17px}
+/* choix du feutre */
+.feutres{grid-column:2;grid-row:1;border:0;position:sticky;top:84px;align-self:start;padding:18px 0 0 22px}
+.feutres legend{float:left;width:100%;font-weight:700;font-size:15px;line-height:1.3;margin-bottom:12px}
+.feutres label{display:flex;align-items:center;gap:10px;min-height:46px;cursor:pointer;font-weight:600;font-size:15px;line-height:1.15;clear:both}
+.feutres input{position:absolute;opacity:0;width:1px;height:1px}
+.stylo{flex:none;width:48px;height:17px;transform:scaleX(-1);transition:transform .3s}
+.feutres label:hover .stylo{transform:translateX(-5px) scaleX(-1)}
+.feutres input:checked+.stylo{transform:translateX(-14px) scaleX(-1)}
+.feutres input:checked~span{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.25em}
+.feutres label:has(:focus-visible){outline:3px solid var(--ink);outline-offset:2px}
+.route:has(#f-a:checked) :is(.e,.i,.l):not(label),.route:has(#f-e:checked) :is(.a,.i,.l):not(label),.route:has(#f-i:checked) :is(.a,.e,.l):not(label),.route:has(#f-l:checked) :is(.a,.e,.i):not(label){background-size:0 100%;color:inherit;opacity:var(--off,1)}
+.hl{--off:0}
 
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-@media (max-width:900px){.steps{grid-template-columns:1fr}}
-.step-head{display:flex;justify-content:space-between;align-items:center}
-.num{font-size:14px;padding:6px 10px;border-radius:10px;background:var(--soft);color:var(--accent-dark)}
-.step-head .i{width:22px;height:22px;color:var(--accent-dark)}
+main{position:relative}
+#moto{position:absolute;left:0;top:0;width:56px;height:104px;margin:-52px 0 0 -28px;z-index:3;pointer-events:none;will-change:transform}
 
-.numbers{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}
-@media (max-width:900px){.numbers{grid-template-columns:repeat(2,1fr)}}
-.numbers b{display:block;font-size:30px;color:var(--ink);line-height:1.2}
-.numbers p{font-size:14px}
+/* panneau d'outils */
+.bloc{padding-block:clamp(56px,7vw,96px) 0}
+.bloc>p{max-width:62ch;margin-top:10px}
+.outils{border-top:3px solid var(--ink);margin-top:30px}
+.outils>div{display:grid;grid-template-columns:var(--c1) 1fr;border-bottom:3px solid var(--ink)}
+.outils h3{padding:27px 12px 18px 0;font-size:18px;font-stretch:100%}
+.outils ul{display:flex;flex-wrap:wrap;gap:8px 20px;padding:16px 0}
+.cle{display:grid;grid-template-columns:44px auto 44px;align-items:center;height:44px;font-weight:700;font-size:16px;color:var(--bg);transition:transform .25s}
+.cle span{background:var(--ink);line-height:26px;padding:0 8px;margin:0 -1px;white-space:nowrap}
+.cle::before,.cle::after{content:'';height:44px;background:var(--ink);-webkit-mask:var(--m) 0 0/100% 100%;mask:var(--m) 0 0/100% 100%}
+.cle::before{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cpath d='M44 9H37.200A20 20 0 0 0 5.300 11L9 14.500H20V29.500H9L5.300 33A20 20 0 0 0 37.200 35H44Z'/%3E%3C/svg%3E")}
+.cle::after{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cpath fill-rule='evenodd' d='M0 9H9.100A19 19 0 1 1 9.100 35H0ZM23 11.500 32 16.700V27.300L23 32.500 14 27.300V16.700Z'/%3E%3C/svg%3E")}
+.cle:nth-child(even)::before{order:3;transform:scaleX(-1)}
+.cle:nth-child(even)::after{order:-1;transform:scaleX(-1)}
+.cle:hover{transform:rotate(-4deg)}
 
-.timeline{position:relative;display:grid;gap:18px;padding-left:34px}
-.timeline::before{content:'';position:absolute;left:10px;top:10px;bottom:10px;width:1.5px;background:var(--line)}
-.job{position:relative}
-.job::before{content:'';position:absolute;left:-30px;top:30px;width:12px;height:12px;border-radius:50%;background:var(--accent-dark);box-shadow:0 0 0 5px var(--soft)}
-.job-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:flex-start}
-.job .ref{display:block}
-.job h3{font-size:21px;margin:4px 0 2px}
-.date{font-size:12.5px;font-weight:700;padding:6px 12px;border-radius:8px;background:var(--chip);color:var(--ink);white-space:nowrap}
-.org{color:var(--muted);font-size:15px}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}
-.tag{font-size:12px;padding:2px 8px;border-radius:6px;background:var(--soft);color:var(--accent-dark);border:1px solid var(--line)}
-.job ul{margin:12px 0 0 18px;color:var(--text);font-size:15.5px}
-.job li{margin-bottom:4px}
-.job li::marker{color:var(--accent)}
-.job li ul{margin-top:4px}
+/* profil d'étape */
+.profil{display:block;width:100%;height:auto;margin-top:26px;overflow:visible}
+.profil .hl{stroke-width:25}
+.profil circle{fill:var(--bg);stroke:var(--ink);stroke-width:4}
+.etapes{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-top:3px solid var(--ink)}
+.etapes li{padding:16px 16px 20px;border-left:3px solid var(--ink)}
+.etapes li:first-child{border-left:0;padding-left:0}
+.etapes h3{font-size:18px;font-stretch:100%}
+.etapes p{margin-top:8px;font-size:16px;line-height:1.45}
 
-.edu{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-@media (max-width:900px){.edu{grid-template-columns:1fr}}
+/* contact */
+.contact{margin-top:clamp(64px,8vw,110px);border-top:3px solid var(--ink);padding-block:clamp(44px,5vw,72px) 8px}
+.contact h2{font-size:clamp(38px,8.4vw,112px);font-stretch:150%;letter-spacing:-.03em;line-height:1.02}
+.contact h2 mark{padding:.02em .12em;margin:0 -.12em}
+.mail{display:inline-block;margin-top:26px;font:800 clamp(15px,4.8vw,38px)/1.2 Anybody,system-ui,sans-serif;font-stretch:100%;text-decoration-thickness:4px;padding:8px 0}
+.mail:hover{text-decoration-thickness:9px}
+.contact p{max-width:62ch;margin-top:20px}
+.suite{overflow:clip;margin-top:0}
+.suite .land{left:calc(50% - 1290px*var(--k))}
+footer{border-top:3px solid var(--ink);padding-block:20px 26px;font-size:15px;color:var(--soft)}
 
-.contact{margin:72px 0 40px;padding:56px 44px;border-radius:28px;background:#0f1b2d;color:#cbd5e1}
-.contact .kicker{color:#5eead4}
-.contact h2{color:#fff}
-.contact p{max-width:640px;margin-top:8px}
-.contact .actions{margin-top:26px}
-.contact .big{background:#2dd4bf;color:#0b1424}
-.contact .pill{border-color:#e8eef7;color:#e8eef7;height:54px}
-.contact .pill:hover{background:#e8eef7;color:#0f1b2d}
-footer{padding:0 0 40px;text-align:center;font-size:14px;color:var(--muted)}
+/* petits écrans d'ordinateur et tablettes : les feutres passent en barre, la carte se range à droite de l'intro */
+@media (max-width:1240px){
+ :root{--k:.86}
+ .hero{display:grid;grid-template-columns:minmax(0,1fr) auto}
+ .titre{grid-area:1/1/2/3}
+ .intro{grid-area:2/1}
+ .carte{grid-area:2/2;position:relative;top:0;right:0;width:270px;margin:26px calc(var(--edge) + 6px) 0 0}
+ .carte img{height:204px}
+ .hero .paysage{grid-area:3/1/4/3;margin-top:-96px}
+ .route{grid-template-columns:minmax(0,1fr)}
+ .feutres{grid-area:auto;top:56px;z-index:10;display:flex;align-items:center;gap:4px 22px;padding:0 20px;background:var(--bg);border:3px solid var(--ink);border-top:0}
+ .feutres legend{float:left;width:auto;margin:0 auto 0 0;font-size:14px;max-width:175px}
+ .feutres label{min-height:52px;flex:none}
+ .feutres input:checked+.stylo,.feutres label:hover .stylo{transform:none}
+ .stylo{width:42px;height:15px}
+ html{scroll-padding-top:112px}
+ .date{top:111px}
+}
+@media (max-width:1000px){
+ :root{--c1:150px;--c2:166px;--tw:154px;--k:.8}
+ .intro{margin-right:24px}
+ .date b{font-size:60px}
+ .case>*{padding-inline:16px}
+ .legende .quatre{grid-template-columns:minmax(0,1fr)}
+ .quatre>div:nth-child(n){border-right:0;border-bottom:3px solid var(--ink)}
+ .quatre>div:last-child{border-bottom:0!important}
+ .legende{grid-template-columns:var(--c1) var(--c2) minmax(0,1fr)}
+ .legende h2{font-size:20px;font-stretch:88%}
+ .cimes li{font-size:14px;width:160px;padding-inline:14px}
+ .num{font-size:46px}
+ .feutres{gap:0;padding:0 14px;justify-content:space-between}
+ .feutres legend{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ .etapes{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .etapes li:nth-child(4){border-left:0;padding-left:0}
+ .etapes li:nth-child(n+4){border-top:3px solid var(--ink)}
+}
+/* téléphones : le paysage vient sous le nom, puis la route longe tout le contenu à gauche */
+@media (max-width:760px){
+ :root{--c1:0px;--c2:82px;--tw:76px;--rx:calc(var(--c2)/2);--k:.62;--redge:0px}
+ body{font-size:16px}
+ header a{padding:0 10px;font-size:15px}
+ nav .sup{display:none}
+ nav a:nth-child(2){margin-left:-10px}
+ .cv span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ #theme{width:50px;border-right:0;margin-right:-12px}
+ .hero{grid-template-columns:var(--c2) minmax(0,1fr);border-bottom:0}
+ .titre{margin-top:24px}
+ h1>span,h1>span+span{margin:0}
+ h1 span span{display:block;margin-left:-.05em}
+ h1>span:first-child span:first-child{font-size:10.3cqi}
+ h1>span:first-child span:last-child{font-size:19.1cqi;margin-top:.1em}
+ h1>span:last-child span{font-size:18cqi;margin-top:.12em}
+ .hero .paysage{grid-area:2/1/3/3;margin-top:-6px;border-bottom:3px solid var(--ink)}
+ .hero>.voie{display:block!important;grid-area:3/1/6/2;border-left:0}
+ .intro{grid-area:3/2;margin:0;padding:18px 16px 26px}
+ .role{font-size:20px}
+ .actions{gap:2px 22px;margin-top:18px}
+ .carte{grid-area:4/2;width:auto;margin:6px 14px 48px 16px;display:grid;grid-template-columns:104px minmax(0,1fr);transform:rotate(-1.4deg)}
+ .carte img{height:100%;min-height:190px;border-bottom:0;border-right:3px solid var(--ink);object-position:50% 0}
+ .carte dl{display:block;padding:10px 10px 80px 12px;font-size:14px}
+ .carte dd+dt{margin-top:3px}
+ .trombone{display:none}
+ .tampons{left:auto;right:-10px;bottom:-34px}
+ .tampons li{width:98px;height:98px}
+ .cimes{grid-area:5/2;position:static;height:auto;display:grid;grid-template-columns:1fr 1fr;border-block:3px solid var(--ink)}
+ .cimes li,.cimes .plat{position:static;transform:none;display:block;width:auto;padding:14px 8px 14px 14px;color:inherit;text-align:left;font-size:14px}
+ .cimes li:nth-child(odd){border-right:3px solid var(--ink)}
+ .cimes li:nth-child(n+3){border-top:3px solid var(--ink)}
+ .cimes .num,.cimes .plat .num{margin:0 0 6px -5px;padding:0 5px;font-size:clamp(27px,8.6vw,38px);color:#111;background:linear-gradient(var(--c) 0 0) 0 60%/100% 78% no-repeat;width:max-content}
+ .route{padding-inline:0}
+ .bande,.feutres{border-inline:0}
+ .feutres{padding:0 8px}
+ .feutres label{flex-direction:column;gap:3px;justify-content:center;font-size:13px;padding:0 3px}
+ .feutres .long{display:none}
+ .stylo{width:34px;height:12px}
+ .case,.legende{grid-template-columns:var(--c2) minmax(0,1fr)}
+ .case>.tulipe{grid-area:1/1/span 4;border-left:0}
+ .case>.cap{grid-area:2/2;margin:0;padding:8px 16px 0;text-align:left;color:var(--soft)}
+ .case>.notes{grid-area:3/2;padding:14px 16px 26px}
+ .date{position:static;grid-area:1/2;flex-flow:row wrap;align-items:center;gap:8px 10px;padding:18px 16px 0!important}
+ .date>p:first-child{display:flex;align-items:baseline;gap:8px}
+ .date b{font-size:52px;margin:0}
+ .date .fin{font-size:15px}
+ .legende>div:first-child{grid-area:1/2;padding:22px 16px 18px}
+ .legende h2{font-size:26px;font-stretch:100%}
+ .legende .quatre{grid-area:2/2!important;border-top:3px solid var(--ink)}
+ .quatre>div{padding:18px 16px 20px}
+ .tete{grid-template-columns:var(--c2) minmax(0,1fr)}
+ .tete::before{grid-area:1/1/3/2}
+ .tete>*{grid-column:2;padding-inline:16px}
+ .notes li{padding-left:18px}
+ .notes ul ul{margin-left:-6px}
+ .outils>div{grid-template-columns:minmax(0,1fr)}
+ .outils h3{padding:18px 0 0}
+ .outils ul{gap:8px 12px;padding:12px 0 18px}
+ .cle{font-size:15px}
+ .etapes{grid-template-columns:minmax(0,1fr)}
+ .etapes li:nth-child(n){border-left:0;padding:16px 0 18px}
+ .etapes li+li{border-top:3px solid var(--ink)}
+ .profil{margin-top:44px}
+}
+/* téléphone à l'horizontale : rien ne reste collé en haut, l'écran est trop bas */
+@media (max-height:480px){header,.feutres{position:static}html{scroll-padding-top:12px}.date{top:12px}}
+@media (prefers-reduced-motion:no-preference){
+ #art .hl path,.profil .hl path{stroke-dasharray:1}
+ #art .hl path{animation:trace .42s calc(var(--n)*13ms) ease-out both}
+ @keyframes trace{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+ @supports (animation-timeline:view()){
+  .route mark{animation:passe linear both;animation-timeline:view();animation-range:entry 20% entry 160%}
+  @keyframes passe{from{background-size:0 100%}}
+  .profil .hl path{animation:trace linear both;animation-timeline:view();animation-range:entry calc(var(--n)*1.1%) entry calc(60% + var(--n)*1.1%)}
+ }
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}#moto{display:none}}
 </style>
 </head>
 <body>
+<a class="skip" href="#parcours">Aller au parcours</a>
 <header><div class="wrap">
- <a class="brand" href="#top">A·I·T</a>
- <nav aria-label="Sections"><a href="#expertise">Expertise</a><a href="#outils">Outils</a><a href="#parcours">Parcours</a><a href="#formation">Formation</a><a href="#contact">Contact</a></nav>
- <div class="head-right">
-  <a class="pill" href="cv.html">CV en ligne<svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#arrow-up-right"/></svg></a>
-  <button class="round theme" id="theme" type="button" aria-label="Basculer entre mode clair et mode sombre"><svg class="i sun" aria-hidden="true"><use href="assets/img/icons.svg#sun"/></svg><svg class="i moon" aria-hidden="true"><use href="assets/img/icons.svg#moon"/></svg></button>
- </div>
+ <nav aria-label="Sections"><a class="sup" href="#expertise">Expertise</a><a href="#parcours">Parcours</a><a class="sup" href="#formation">Formation</a><a href="#outils">Outils</a><a href="#contact">Contact</a></nav>
+ <a class="cv" href="cv.html">CV<span>&nbsp;en ligne</span></a>
+ <button id="theme" type="button" aria-label="Basculer entre mode clair et mode sombre"><svg class="jour" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="5.500" fill="currentColor"/><path d="M13 1v4M13 21v4M1 13h4M21 13h4M4.500 4.500l2.800 2.800M18.700 18.700l2.800 2.800M4.500 21.500l2.800-2.800M18.700 7.300l2.800-2.800" stroke="currentColor" stroke-width="2.600"/></svg><svg class="nuit" viewBox="0 0 26 26" aria-hidden="true"><path d="M21.500 16.200A9.500 9.500 0 0 1 9.800 4.500a9.500 9.500 0 1 0 11.700 11.700Z" fill="currentColor"/></svg></button>
 </div></header>
 
-<main class="wrap" id="top">
- <div class="hero">
-  <div>
-   <p class="eyebrow">Lead Dev Salesforce · HomeServe · Lyon</p>
-   <h1>Mohammed Amine <span>Idrissi Taghki</span></h1>
-   <p class="tagline"><b>Des orgs Salesforce propres, une équipe qui livre.</b> J’encadre 10 devs chez HomeServe et je travaille surtout sur Agentforce, Data 360 et CX Cloud.</p>
-   <div class="figures">
-    <div><b>~6 ans</b><span>Salesforce, Capgemini puis HomeServe</span></div>
-    <div><b>10 devs</b><span>encadrés aujourd’hui</span></div>
-    <div><b>70 %+</b><span>du code d’une org refondu</span></div>
-    <div><b>2 certifs</b><span>Platform Dev I · JS Dev I</span></div>
-   </div>
-   <div class="actions">
-    <a class="big" href="cv.pdf" download>Exporter mon CV en PDF<svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#arrow-down"/></svg></a>
-    <a class="icon-btn" href="mailto:amine.idrissi.taghki@gmail.com"><span><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#mail"/></svg></span>E-mail</a>
-   </div>
-  </div>
-  <div class="portrait">
-   <img src="assets/img/photo.jpg" alt="Portrait de Mohammed Amine IDRISSI TAGHKI" width="600" height="900">
-   <p>HomeServe Membership depuis janvier 2026 : Agentforce, Data 360 et CX Cloud</p>
-  </div>
+<main id="top">
+<svg id="moto" viewBox="0 0 56 104" aria-hidden="true"><path d="M28 8v88M9 34q19-9 38 0M10 34q2 20 18 24 16-4 18-24" fill="none" stroke="var(--bg)" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 7v18M28 82v14" stroke="var(--ink)" stroke-width="8.5" stroke-linecap="round"/><path d="M28 22c8 0 10 8 10 18v28c0 10-4 18-10 18s-10-8-10-18V40c0-10 2-18 10-18Z" fill="var(--i)" stroke="var(--ink)" stroke-width="3"/><path d="M5 33q23-11 46 0" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/><path d="M11 35c0 12 6 22 17 22s17-10 17-22" fill="none" stroke="var(--ink)" stroke-width="8" stroke-linecap="round"/><path d="M4 32.500h9M43 32.500h9" stroke="var(--ink)" stroke-width="7" stroke-linecap="round"/><circle cx="28" cy="51" r="11.500" fill="var(--e)" stroke="var(--ink)" stroke-width="3"/><path d="M20 45.500q8-8 16 0" fill="none" stroke="var(--ink)" stroke-width="4.500" stroke-linecap="round"/></svg>
+<div class="hero">
+ <div class="titre"><h1><span><span>Mohammed </span><span>Amine</span></span> <span><span>Idrissi </span><span>Taghki</span></span></h1></div>
+ <div class="intro">
+  <p class="role">Lead Dev Salesforce chez HomeServe, à Lyon</p>
+  <p>Des orgs Salesforce propres, une équipe qui livre. J’encadre 10&nbsp;devs et je travaille surtout sur Agentforce, Data 360 et CX Cloud.</p>
+  <div class="actions"><a class="bouton" href="cv.pdf" download>Exporter mon CV en PDF</a><a class="lien" href="mailto:amine.idrissi.taghki@gmail.com">M’envoyer un e-mail</a></div>
  </div>
+ <aside class="carte" aria-label="Fiche d’identité"><svg class="trombone" viewBox="0 0 26 66" aria-hidden="true"><path d="M7 22v30a6 6 0 0 0 12 0V13a10 10 0 0 0-17 0v41a11 11 0 0 0 22 0V24"/></svg>
+  <img src="assets/img/photo.jpg" alt="Portrait de Mohammed Amine IDRISSI TAGHKI" width="600" height="900">
+  <dl><dt>Base</dt><dd>Décines-Charpieu (Lyon)</dd><dt>Permis</dt><dd>B et A2</dd><dt>Langues</dt><dd>Français, anglais</dd></dl>
+  <ul class="tampons" aria-label="Certifications Salesforce"><li>Salesforce<br>Platform<br>Developer&nbsp;I</li><li>Salesforce<br>JavaScript<br>Developer&nbsp;I</li></ul>
+ </aside>
+ <div class="paysage"><svg class="land" viewBox="0 0 2640 446" aria-hidden="true"><g id="art">
+<g class="hl a"><path pathLength="1" style="--n:0" d="M641 309Q678 255 709 198"/><path pathLength="1" style="--n:1" d="M728 207Q697 255 668 304"/><path pathLength="1" style="--n:2" d="M771 138Q799 97 825 54"/><path pathLength="1" style="--n:3" d="M836 73Q763 191 690 309"/><path pathLength="1" style="--n:4" d="M714 307Q780 198 847 90"/><path pathLength="1" style="--n:5" d="M859 114Q799 208 740 302"/><path pathLength="1" style="--n:6" d="M762 303Q817 211 876 123"/><path pathLength="1" style="--n:7" d="M909 105Q850 204 787 301"/><path pathLength="1" style="--n:8" d="M813 302Q865 214 921 127"/><path pathLength="1" style="--n:9" d="M931 148Q883 230 832 309"/><path pathLength="1" style="--n:10" d="M858 302Q899 235 942 169"/><path pathLength="1" style="--n:11" d="M952 190Q918 248 882 305"/><path pathLength="1" style="--n:12" d="M902 306Q928 263 958 221"/><path pathLength="1" style="--n:13" d="M968 237Q948 270 928 303"/><path pathLength="1" style="--n:14" d="M952 304Q968 281 980 255"/><path pathLength="1" style="--n:15" d="M993 279Q985 290 977 301"/></g>
+<g class="hl e"><path pathLength="1" style="--n:16" d="M1086 146Q1115 137 1145 131"/><path pathLength="1" style="--n:17" d="M1188 145Q1115 162 1042 177"/><path pathLength="1" style="--n:18" d="M1017 200Q1110 184 1203 163"/><path pathLength="1" style="--n:19" d="M1219 178Q1110 199 1002 226"/><path pathLength="1" style="--n:20" d="M980 248Q1109 220 1237 195"/><path pathLength="1" style="--n:21" d="M1247 212Q1112 242 978 271"/><path pathLength="1" style="--n:22" d="M955 295Q1104 263 1254 232"/><path pathLength="1" style="--n:23" d="M1267 249Q1137 278 1007 303"/><path pathLength="1" style="--n:24" d="M1105 305Q1188 284 1273 268"/><path pathLength="1" style="--n:25" d="M1283 288Q1241 295 1199 304"/></g>
+<g class="hl i"><path pathLength="1" style="--n:26" d="M1506 137Q1555 221 1608 301"/><path pathLength="1" style="--n:27" d="M1585 303Q1536 227 1489 150"/><path pathLength="1" style="--n:28" d="M1423 78Q1493 193 1564 307"/><path pathLength="1" style="--n:29" d="M1540 308Q1474 198 1404 91"/><path pathLength="1" style="--n:30" d="M1395 113Q1456 208 1516 304"/><path pathLength="1" style="--n:31" d="M1495 305Q1442 218 1386 134"/><path pathLength="1" style="--n:32" d="M1379 156Q1424 232 1472 308"/><path pathLength="1" style="--n:33" d="M1444 303Q1403 238 1364 171"/><path pathLength="1" style="--n:34" d="M1352 191Q1389 245 1421 303"/><path pathLength="1" style="--n:35" d="M1402 307Q1370 254 1335 202"/><path pathLength="1" style="--n:36" d="M1307 197Q1341 248 1371 300"/><path pathLength="1" style="--n:37" d="M1350 301Q1321 258 1296 213"/><path pathLength="1" style="--n:38" d="M1283 236Q1305 273 1330 308"/><path pathLength="1" style="--n:39" d="M1305 305Q1288 282 1273 257"/><path pathLength="1" style="--n:40" d="M1261 272Q1272 291 1283 310"/><path pathLength="1" style="--n:41" d="M1259 304Q1254 296 1250 287"/></g>
+<g class="hl l"><path pathLength="1" style="--n:42" d="M2363 295Q2504 304 2645 316"/><path pathLength="1" style="--n:43" d="M2654 333Q2468 320 2282 309"/><path pathLength="1" style="--n:44" d="M1772 292Q2215 325 2658 353"/><path pathLength="1" style="--n:45" d="M2648 373Q2147 336 1645 303"/><path pathLength="1" style="--n:46" d="M1202 291Q1251 291 1298 297"/><path pathLength="1" style="--n:47" d="M2461 379Q2009 344 1556 315"/><path pathLength="1" style="--n:48" d="M1127 304Q1680 342 2233 380"/><path pathLength="1" style="--n:49" d="M900 308Q780 299 660 292"/><path pathLength="1" style="--n:50" d="M1009 316Q1412 344 1816 372"/><path pathLength="1" style="--n:51" d="M1657 380Q1090 341 523 302"/><path pathLength="1" style="--n:52" d="M161 296Q288 304 414 313"/><path pathLength="1" style="--n:53" d="M1176 366Q812 341 449 315"/><path pathLength="1" style="--n:54" d="M48 308Q545 344 1043 378"/><path pathLength="1" style="--n:55" d="M929 386Q449 351 -31 319"/><path pathLength="1" style="--n:56" d="M-46 338Q199 357 444 373"/><path pathLength="1" style="--n:57" d="M274 379Q140 370 6 359"/></g>
+<g class="hl a"><path pathLength="1" style="--n:58" d="M1955 196Q1995 250 2037 302"/><path pathLength="1" style="--n:59" d="M2015 307Q1965 239 1910 174"/><path pathLength="1" style="--n:60" d="M1891 176Q1936 240 1987 299"/><path pathLength="1" style="--n:61" d="M1963 301Q1916 248 1875 192"/><path pathLength="1" style="--n:62" d="M1798 125Q1870 215 1940 307"/><path pathLength="1" style="--n:63" d="M1916 305Q1849 224 1787 139"/><path pathLength="1" style="--n:64" d="M1769 150Q1831 229 1892 308"/><path pathLength="1" style="--n:65" d="M1862 300Q1810 234 1759 167"/><path pathLength="1" style="--n:66" d="M1741 178Q1790 240 1837 304"/><path pathLength="1" style="--n:67" d="M1810 299Q1770 250 1729 200"/><path pathLength="1" style="--n:68" d="M1710 207Q1748 253 1784 301"/><path pathLength="1" style="--n:69" d="M1764 306Q1727 261 1691 216"/><path pathLength="1" style="--n:70" d="M1652 197Q1697 250 1738 306"/><path pathLength="1" style="--n:71" d="M1711 303Q1677 260 1645 217"/><path pathLength="1" style="--n:72" d="M1633 236Q1659 267 1683 299"/><path pathLength="1" style="--n:73" d="M1657 301Q1637 273 1616 246"/><path pathLength="1" style="--n:74" d="M1605 266Q1618 283 1632 300"/><path pathLength="1" style="--n:75" d="M1612 303Q1599 290 1587 275"/></g>
+<g class="hl i"><path pathLength="1" style="--n:76" d="M-4 300Q11 286 22 270"/><path pathLength="1" style="--n:77" d="M92 218Q54 261 19 305"/><path pathLength="1" style="--n:78" d="M49 300Q81 262 114 224"/><path pathLength="1" style="--n:79" d="M129 233Q100 271 68 307"/><path pathLength="1" style="--n:80" d="M96 305Q122 273 149 242"/><path pathLength="1" style="--n:81" d="M168 248Q144 277 120 306"/><path pathLength="1" style="--n:82" d="M147 304Q179 264 214 227"/><path pathLength="1" style="--n:83" d="M271 187Q224 247 176 304"/><path pathLength="1" style="--n:84" d="M199 306Q255 242 308 175"/><path pathLength="1" style="--n:85" d="M325 184Q275 246 224 308"/><path pathLength="1" style="--n:86" d="M255 302Q299 250 344 197"/><path pathLength="1" style="--n:87" d="M361 203Q322 254 278 302"/><path pathLength="1" style="--n:88" d="M302 306Q339 259 379 213"/><path pathLength="1" style="--n:89" d="M417 198Q373 249 331 301"/><path pathLength="1" style="--n:90" d="M356 303Q406 244 456 186"/><path pathLength="1" style="--n:91" d="M467 202Q427 254 382 302"/><path pathLength="1" style="--n:92" d="M405 309Q445 261 486 214"/><path pathLength="1" style="--n:93" d="M499 227Q466 268 431 307"/><path pathLength="1" style="--n:94" d="M460 305Q488 268 519 234"/><path pathLength="1" style="--n:95" d="M534 247Q507 276 484 309"/><path pathLength="1" style="--n:96" d="M512 305Q533 282 553 258"/><path pathLength="1" style="--n:97" d="M571 269Q557 288 541 305"/><path pathLength="1" style="--n:98" d="M566 302Q574 296 582 288"/></g>
+<g class="hl e"><path pathLength="1" style="--n:99" d="M2185 185Q2243 198 2301 214"/><path pathLength="1" style="--n:100" d="M2339 244Q2243 219 2145 196"/><path pathLength="1" style="--n:101" d="M2116 208Q2240 242 2364 271"/><path pathLength="1" style="--n:102" d="M2402 300Q2244 262 2087 223"/><path pathLength="1" style="--n:103" d="M2068 236Q2202 271 2335 304"/><path pathLength="1" style="--n:104" d="M2248 304Q2152 279 2055 257"/><path pathLength="1" style="--n:105" d="M2034 273Q2101 286 2167 303"/><path pathLength="1" style="--n:106" d="M2091 305Q2055 298 2019 289"/></g>
+<g class="hl i"><path pathLength="1" style="--n:107" d="M2634 187Q2645 210 2659 231"/><path pathLength="1" style="--n:108" d="M2662 275Q2636 232 2612 188"/><path pathLength="1" style="--n:109" d="M2596 201Q2626 252 2654 304"/><path pathLength="1" style="--n:110" d="M2630 302Q2601 257 2576 210"/><path pathLength="1" style="--n:111" d="M2555 213Q2579 257 2604 301"/><path pathLength="1" style="--n:112" d="M2585 306Q2551 246 2516 187"/><path pathLength="1" style="--n:113" d="M2481 164Q2519 234 2559 303"/><path pathLength="1" style="--n:114" d="M2536 299Q2498 234 2460 170"/><path pathLength="1" style="--n:115" d="M2449 190Q2486 248 2518 308"/><path pathLength="1" style="--n:116" d="M2495 306Q2465 257 2436 206"/><path pathLength="1" style="--n:117" d="M2421 218Q2445 258 2468 300"/><path pathLength="1" style="--n:118" d="M2446 303Q2428 270 2411 238"/><path pathLength="1" style="--n:119" d="M2393 251Q2410 279 2428 307"/><path pathLength="1" style="--n:120" d="M2405 308Q2394 289 2384 270"/><path pathLength="1" style="--n:121" d="M2369 285Q2372 293 2379 299"/></g>
+<path class="trait" d="M-20 304Q32 256 90 215Q131 229 176 250Q238 206 300 168Q336 193 372 216Q411 203 452 188Q534 248 612 304M636 304Q666 248 702 194Q717 206 738 212Q780 122 818 36Q845 85 874 130Q891 120 906 108Q953 205 1004 304M952 304Q977 257 1006 214Q1033 186 1056 158Q1086 139 1118 128Q1155 136 1186 140Q1214 169 1238 196Q1268 247 1296 304M1246 304Q1275 247 1310 186Q1328 195 1344 204Q1383 132 1428 62Q1457 111 1484 152Q1503 141 1516 136Q1568 220 1614 304M1570 304Q1618 248 1660 196Q1681 211 1704 220Q1757 166 1806 112Q1835 152 1872 190Q1901 177 1930 168Q1994 238 2052 304M2000 304Q2047 260 2096 214Q2147 194 2200 178Q2252 197 2300 212Q2349 255 2404 304M2350 304Q2416 233 2476 160Q2516 189 2552 214Q2607 199 2660 176Q2664 242 2660 304M818 36Q813 55 806 82Q816 99 828 120Q823 138 810 154M702 194Q707 215 712 228Q707 245 696 260M906 108Q901 128 898 152Q906 174 920 200Q918 218 914 238M1428 62Q1437 83 1440 102Q1427 125 1418 144M1516 136Q1514 151 1510 170M1806 112Q1802 140 1794 162Q1807 193 1820 216M300 168Q309 191 310 214Q303 237 292 256M2476 160Q2474 183 2468 206Q2477 233 2488 252M-20 318Q80 303 180 290Q299 301 420 314Q560 299 700 286Q832 302 960 316M960 316Q1100 303 1240 290Q1380 303 1520 318Q1679 303 1840 288Q1999 303 2160 316Q2289 304 2420 290Q2540 302 2660 312"/>
+<path class="trait fin" d="M664 372v-44M653 360L664 349l11 11M656 348L664 338l8 10M692 380v-60M678 363L692 349l14 14M681 347L692 333l11 14M724 374v-40M714 363L724 353l10 10M717 352L724 343l7 9M862 372v-34M854 362L862 354l8 8M856 353L862 345l6 8M1716 372v-46M1705 359L1716 348l11 11M1708 347L1716 336l8 11M1744 380v-62M1729 363L1744 348l15 15M1733 346L1744 332l11 14M1890 370v-44M1879 358L1890 347l11 11M1882 346L1890 336l8 10M430 372v-50M418 358L430 346l12 12M421 345L430 333l9 12M464 380v-38M455 369L464 360l9 9M457 359L464 350l7 9M2240 374v-54M2227 359L2240 346l13 13M2230 344L2240 332l10 12M770 424l-4 -10M777 424v-13M784 424l4 -10M886 436l-4 -10M893 436v-13M900 436l4 -10M1240 430l-4 -10M1247 430v-13M1254 430l4 -10M1370 410l-4 -10M1377 410v-13M1384 410l4 -10M1500 434l-4 -10M1507 434v-13M1514 434l4 -10M560 420l-4 -10M567 420v-13M574 420l4 -10M1660 418l-4 -10M1667 418v-13M1674 418l4 -10M330 430l-4 -10M337 430v-13M344 430l4 -10M1960 424l-4 -10M1967 424v-13M1974 424l4 -10M2120 436l-4 -10M2127 436v-13M2134 436l4 -10M120 420l-4 -10M127 420v-13M134 420l4 -10"/>
+<path class="plein" d="M1261.9 305L1254.8 306L1245.3 307.4L1233.7 309L1220.4 310.6L1205.9 311.8L1189.1 312.4L1169.8 312.8L1149.4 313L1129.6 313.5L1111.9 314.4L1096 315.8L1080.8 317.5L1067 319.5L1055 321.7L1045.4 324L1037.8 326.6L1031.9 329.6L1027.9 333.2L1027 338.3L1030.8 342.4L1038.3 344.9L1049.5 347.1L1062.8 349L1076.7 351L1089.5 353.2L1102.6 355.5L1117 357.9L1130.8 360.3L1141.9 362.8L1147.9 365.3L1148.5 366.3L1148.1 367.1L1145.3 369.7L1139.4 372.8L1131 375.5L1117.9 377.4L1099.9 378.7L1080 379.8L1060.9 381L1045.2 382.7L1033.3 384.9L1023.4 387.3L1015.1 390.1L1008.1 393.4L1002 397.3L997.2 402.5L994.5 408.7L993.7 414.4L993.4 419.2L993 423.5L992.6 428.4L992.6 433.9L992.7 439L992.9 443.3L993 446.2L1007 445.8L1006.9 442.7L1006.7 438.5L1006.6 433.8L1006.6 429.1L1007 424.5L1007.1 419.7L1007 415.2L1007.2 411.8L1007.9 409.2L1010 406.7L1014.1 403.8L1019.6 400.9L1026.7 398.2L1035.7 395.7L1046.8 393.3L1061.8 391.4L1080.7 389.9L1100.6 388.6L1119 386.9L1133 384.5L1143 381.1L1150.4 376.7L1155.3 371.4L1156.4 364.5L1152.1 358.7L1144 355.5L1132.2 353.1L1118.2 350.9L1103.7 348.8L1090.5 346.8L1077.6 344.8L1063.6 343.1L1050.4 341.3L1039.6 339.5L1033.2 337.6L1031.7 336.5L1032 335.8L1034.5 333.4L1039.6 330.6L1046.6 328L1055.9 325.6L1067.6 323.3L1081.3 321.1L1096.4 319.2L1112.1 317.6L1129.7 316.6L1149.4 315.9L1169.8 315.5L1189.2 315.1L1206.1 314.2L1220.6 312.9L1234 311.3L1245.6 309.5L1255.1 308L1262.1 307Z"/>
+<path id="lacets" fill="none" d="M1000 446L1000 439L1000 429L1000 419L1001 410L1006 402L1017 396L1035 390L1061 386L1100 384L1132 380L1148 373L1152 365L1143 359L1118 354L1090 350L1063 346L1039 342L1029 337L1033 332L1046 326L1067 321L1096 317L1130 315L1170 314L1206 313L1234 310L1255 307"/>
+ </g></svg></div>
+ <ul class="cimes">
+  <li class="a" style="--x:816;--y:186"><b class="num">70&nbsp;%+</b> du code d’une org refondu</li>
+  <li class="e" style="--x:1122;--y:200"><b class="num">10&nbsp;devs</b> encadrés aujourd’hui</li>
+  <li class="i" style="--x:1424;--y:190"><b class="num">~20&nbsp;devs</b> formés à l’IA</li>
+  <li class="plat l" style="--x:1410;--y:326"><b class="num">CI/CD</b> GitHub, conforme SOX</li>
+ </ul>
+ <div class="tulipe voie"></div>
+</div>
 
- <section id="expertise">
-  <p class="kicker mono">salesforce.expertise</p>
-  <div class="title"><h2>Ce que j’apporte à une équipe</h2><span class="status mono">● en production</span></div>
-  <p class="intro">Près de 6 ans sur Salesforce : de la TMA multi-clients chez Capgemini à la direction technique d’une équipe chez HomeServe.</p>
-  <div class="expertise">
-   <article class="card wide">
-    <p class="ref mono">SF-01 · architecture</p>
-    <h3><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#network"/></svg>Refondre une org sans tout casser</h3>
-    <p>Refonte d’une org HomeServe : plus de 70 % du code nettoyé ou réécrit, passage à une approche « standard first » et modèle de données simplifié.</p>
-    <div class="chips"><span class="chip">Standard first</span><span class="chip">Modèle de données</span><span class="chip">Revues de code</span></div>
-   </article>
-   <article class="card">
-    <p class="ref mono">SF-02 · certifications</p>
-    <div class="cert"><span><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#award"/></svg></span><div><b>Platform Developer I</b><span>Salesforce</span></div></div>
-    <div class="cert"><span><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#award"/></svg></span><div><b>JavaScript Developer I</b><span>Salesforce</span></div></div>
-   </article>
-   <article class="card">
-    <p class="ref mono">SF-03 · équipe</p>
-    <h3><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#users"/></svg>Encadrer une équipe mixte</h3>
-    <p>10 devs Salesforce, back-end, front-end, data / IA et téléphonie. Conception technique, specs, chiffrage et revues de code.</p>
-   </article>
-   <article class="card">
-    <p class="ref mono">SF-04 · données et IA</p>
-    <h3><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#sparkles"/></svg>Mettre l’IA au service du conseiller</h3>
-    <p>Segmentation via Data 360, CX Cloud via Omni-Channel, Coworker connecté à la base Mayday et résumés à froid pour une vue 360 du client.</p>
-   </article>
-   <article class="card">
-    <p class="ref mono">SF-05 · livraison</p>
-    <h3><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#shield-check"/></svg>Livrer de façon fiable et conforme</h3>
-    <p>CI/CD GitHub mise en place from scratch après GitLab, puis renforcée pour la réglementation SOX et l’intégrité des packages.</p>
-   </article>
+<div class="route wrap">
+<fieldset class="feutres"><legend>Prenez un feutre pour ne garder qu’un sujet</legend>
+ <label><input type="radio" name="feutre" id="f-tout" checked><svg class="stylo" viewBox="0 0 62 22" aria-hidden="true"><path d="M2 2h34v18H2z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M36 3.500h12v15H36z" fill="currentColor"/><path d="M48 6h7l5 4v2l-5 4h-7z" fill="none" stroke="currentColor" stroke-width="3"/></svg><span>Tous</span></label>
+ <label class="a"><input type="radio" name="feutre" id="f-a"><svg class="stylo" viewBox="0 0 62 22" aria-hidden="true"><path d="M2 2h34v18H2zM48 6h7l5 4v2l-5 4h-7z" fill="var(--c)" stroke="currentColor" stroke-width="3"/><path d="M36 3.500h12v15H36z" fill="currentColor"/></svg><span>Architecture</span></label>
+ <label class="e"><input type="radio" name="feutre" id="f-e"><svg class="stylo" viewBox="0 0 62 22" aria-hidden="true"><path d="M2 2h34v18H2zM48 6h7l5 4v2l-5 4h-7z" fill="var(--c)" stroke="currentColor" stroke-width="3"/><path d="M36 3.500h12v15H36z" fill="currentColor"/></svg><span>Équipe</span></label>
+ <label class="i"><input type="radio" name="feutre" id="f-i"><svg class="stylo" viewBox="0 0 62 22" aria-hidden="true"><path d="M2 2h34v18H2zM48 6h7l5 4v2l-5 4h-7z" fill="var(--c)" stroke="currentColor" stroke-width="3"/><path d="M36 3.500h12v15H36z" fill="currentColor"/></svg><span><span class="long">Données et </span>IA</span></label>
+ <label class="l"><input type="radio" name="feutre" id="f-l"><svg class="stylo" viewBox="0 0 62 22" aria-hidden="true"><path d="M2 2h34v18H2zM48 6h7l5 4v2l-5 4h-7z" fill="var(--c)" stroke="currentColor" stroke-width="3"/><path d="M36 3.500h12v15H36z" fill="currentColor"/></svg><span>Livraison</span></label>
+</fieldset>
+<div class="bande">
+
+ <section id="expertise" class="case legende" aria-labelledby="t-exp">
+  <div><h2 id="t-exp">Ce que j’apporte à une équipe</h2><p>Près de 6&nbsp;ans sur Salesforce&nbsp;: de la TMA multi-clients chez Capgemini à la direction technique d’une équipe chez HomeServe.</p></div>
+  <div class="tulipe"></div>
+  <div class="quatre" style="grid-column:3/-1">
+   <div><h3><mark class="a">Refondre une org sans tout casser</mark></h3><p>Refonte d’une org HomeServe&nbsp;: plus de 70&nbsp;% du code nettoyé ou réécrit, passage à une approche «&nbsp;standard first&nbsp;» et modèle de données simplifié.</p></div>
+   <div><h3><mark class="e">Encadrer une équipe mixte</mark></h3><p>10&nbsp;devs Salesforce, back-end, front-end, data / IA et téléphonie. Conception technique, specs, chiffrage et revues de code.</p></div>
+   <div><h3><mark class="i">Mettre l’IA au service du conseiller</mark></h3><p>Segmentation via Data 360, CX Cloud via Omni-Channel, Coworker connecté à la base Mayday et résumés à froid pour une vue 360 du client.</p></div>
+   <div><h3><mark class="l">Livrer de façon fiable et conforme</mark></h3><p>CI/CD GitHub mise en place from scratch après GitLab, puis renforcée pour la réglementation SOX et l’intégrité des packages.</p></div>
   </div>
  </section>
 
- <section id="outils">
-  <p class="kicker mono">stack.environnement</p>
-  <div class="title"><h2>Mon environnement et mes outils</h2><span class="status mono">● running</span></div>
-  <p class="intro">Les technologies que j’utilise en mission, de la plateforme Salesforce à la CI/CD.</p>
-  <div class="tools">
-   <div class="card"><h3>Plateforme</h3>
-    <div class="tool"><span class="logo" style="--c:#0176d3"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#code"/></svg></span>Apex</div>
-    <div class="tool"><span class="logo" style="--c:#0176d3"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#component"/></svg></span>LWC</div>
-    <div class="tool"><span class="logo" style="--c:#0176d3"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#workflow"/></svg></span>Flow</div>
-    <div class="tool"><span class="logo" style="--c:#0176d3"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#life-buoy"/></svg></span>Service Cloud</div>
-    <div class="tool"><span class="logo" style="--c:#0176d3"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#wrench"/></svg></span>Field Service</div>
-    <div class="tool"><span class="logo" style="--c:#0176d3"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#settings"/></svg></span>Administration</div>
-   </div>
-   <div class="card"><h3>Données et IA</h3>
-    <div class="tool"><span class="logo" style="--c:#032d60"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#bot"/></svg></span>Agentforce</div>
-    <div class="tool"><span class="logo" style="--c:#032d60"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#database"/></svg></span>Data 360</div>
-    <div class="tool"><span class="logo" style="--c:#032d60"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#headset"/></svg></span>CX Cloud</div>
-    <div class="tool"><span class="logo" style="--c:#D97757"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#claude"/></svg></span>Claude</div>
-   </div>
-   <div class="card"><h3>Intégration</h3>
-    <div class="tool"><span class="logo"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#plug"/></svg></span>API REST</div>
-    <div class="tool"><span class="logo" style="--c:#4285F4"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#googlecloud"/></svg></span>Cloud Functions</div>
-    <div class="tool"><span class="logo" style="--c:#FF6D70"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#talend"/></svg></span>Talend</div>
-    <div class="tool"><span class="logo"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#pen-line"/></svg></span>Yousign</div>
-    <div class="tool"><span class="logo"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#receipt"/></svg></span>Sofacto</div>
-   </div>
-   <div class="card"><h3>Développement</h3>
-    <div class="tool"><span class="logo" style="--c:#3178C6"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#typescript"/></svg></span>TypeScript</div>
-    <div class="tool"><span class="logo" style="--c:#F7DF1E;--f:#000"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#javascript"/></svg></span>JavaScript</div>
-    <div class="tool"><span class="logo" style="--c:#777BB4"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#php"/></svg></span>PHP</div>
-    <div class="tool"><span class="logo"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#network"/></svg></span>Modèle de données</div>
-   </div>
-   <div class="card"><h3>CI/CD</h3>
-    <div class="tool"><span class="logo" style="--c:#181717"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#github"/></svg></span>GitHub</div>
-    <div class="tool"><span class="logo" style="--c:#F03C2E"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#git"/></svg></span>Git</div>
-    <div class="tool"><span class="logo" style="--c:#FC6D26"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#gitlab"/></svg></span>GitLab</div>
-    <div class="tool"><span class="logo"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#shield-check"/></svg></span>Conformité SOX</div>
-   </div>
-  </div>
- </section>
+ <section id="parcours" aria-labelledby="t-par">
+  <div class="tete"><h2 id="t-par">Parcours</h2><p>De développeur à Lead Dev&nbsp;: Saint-Gobain, DXC Technology, Capgemini, puis HomeServe depuis avril 2024. Se lit comme un roadbook de rallye&nbsp;: une date, une direction, le détail.</p></div>
 
- <section id="livraison">
-  <p class="kicker mono">delivery.lifecycle</p>
-  <div class="title"><h2>Du besoin à la production</h2><span class="status mono">✓ déployé</span></div>
-  <p class="intro">Ma façon de mener un sujet Salesforce, de la conception à la mise en production.</p>
-  <div class="steps">
-   <article class="card"><div class="step-head"><span class="num mono">01</span><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#clipboard-list"/></svg></div><h3>Conception et specs</h3><p>Conception technique et spécifications, en partant du standard avant le spécifique.</p></article>
-   <article class="card"><div class="step-head"><span class="num mono">02</span><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#calculator"/></svg></div><h3>Chiffrage</h3><p>Estimation de la charge et découpage du travail pour l’équipe.</p></article>
-   <article class="card"><div class="step-head"><span class="num mono">03</span><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#code"/></svg></div><h3>Développement</h3><p>Apex, LWC, Flow, API TypeScript / JavaScript et intégrations (Yousign, Sofacto, Google Cloud Functions).</p></article>
-   <article class="card"><div class="step-head"><span class="num mono">04</span><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#git-pull-request"/></svg></div><h3>Revue de code</h3><p>Revues systématiques et suivi de la qualité du code.</p></article>
-   <article class="card"><div class="step-head"><span class="num mono">05</span><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#shield-check"/></svg></div><h3>CI/CD et sandboxes</h3><p>Pipelines GitHub conformes SOX, contrôle de l’intégrité des packages, gestion des sandboxes.</p></article>
-   <article class="card"><div class="step-head"><span class="num mono">06</span><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#rocket"/></svg></div><h3>Mise en production</h3><p>Déploiement, go-live et suivi après la mise en production.</p></article>
-  </div>
- </section>
-
- <section id="parcours">
-  <p class="kicker mono">experience.log</p>
-  <div class="title"><h2>Parcours</h2><span class="status mono">✓ passed</span></div>
-  <p class="intro">De développeur à Lead Dev : Saint-Gobain, DXC Technology, Capgemini, puis HomeServe depuis avril 2024.</p>
-  <div class="numbers">
-   <div class="card"><b>~20 devs</b><p>formés à l’usage de l’IA au quotidien</p></div>
-   <div class="card"><b>8 mois</b><p>de migration Talend entre deux orgs de production</p></div>
-   <div class="card"><b>6 → 10</b><p>devs encadrés, de l’équipe Salesforce à l’équipe mixte</p></div>
-   <div class="card"><b>1 clic</b><p>pour résilier les contrats éligibles</p></div>
-  </div>
-  <div class="timeline">
-   <article class="card job">
-    <div class="job-head"><div><span class="ref mono">experience</span><h3>Lead Dev · HomeServe Membership</h3><p class="org">HomeServe France, Lyon · équipe de 10 devs : Salesforce, back-end, front-end, data / IA, téléphonie</p></div><span class="date">Janv. 2026 – aujourd’hui</span></div>
-    <div class="tags mono"><span class="tag">Agentforce</span><span class="tag">Data 360</span><span class="tag">CX Cloud</span><span class="tag">TypeScript</span><span class="tag">PHP</span><span class="tag">GitHub</span><span class="tag">Claude</span></div>
+  <article class="case">
+   <div class="date"><p>Janv.<b>2026</b></p><p class="fin">aujourd’hui</p><p class="ville">Lyon</p></div>
+   <div class="tulipe"><svg viewBox="0 0 200 220" aria-hidden="true"><path class="hl e" d="M100 150V0"/><path class="v" d="M14 206C14 146 100 158 100 92M54 206C54 164 100 170 100 116M146 206C146 164 100 170 100 116M186 206C186 146 100 158 100 92"/><path class="r" d="M100 220V0"/><path class="plein" d="M100 16l27 44H73zM22 206a8 8 0 1 1-16 0 8 8 0 0 1 16 0ZM62 206a8 8 0 1 1-16 0 8 8 0 0 1 16 0ZM154 206a8 8 0 1 1-16 0 8 8 0 0 1 16 0ZM194 206a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z"/></svg></div>
+   <p class="cap">Cinq métiers, une équipe</p>
+   <div class="notes"><h3>Lead Dev&nbsp;· HomeServe Membership</h3>
+    <p class="org">HomeServe France · <mark class="e">équipe de 10&nbsp;devs</mark>&nbsp;: Salesforce, back-end, front-end, data / IA, téléphonie</p>
     <ul>
      <li>Automatisation des interactions entre clients et conseillers
       <ul>
-       <li>Outil de segmentation via Data 360</li>
+       <li>Outil de <mark class="i">segmentation via Data 360</mark></li>
        <li>Suivi complet et historisé des interventions sur l’espace client</li>
-       <li>Résiliation en un clic des contrats éligibles</li>
-       <li>CX Cloud via Omni-Channel pour profiter des outils IA de Salesforce</li>
-       <li>Coworker, connecté à notre base de connaissances interne Mayday (centralisation des outils)</li>
-       <li>Résumés à froid pour avoir une vue 360 de la situation du client</li>
+       <li><mark class="a">Résiliation en un clic</mark> des contrats éligibles</li>
+       <li><mark class="i">CX Cloud via Omni-Channel</mark> pour profiter des outils IA de Salesforce</li>
+       <li><mark class="i">Coworker</mark>, connecté à notre base de connaissances interne Mayday (centralisation des outils)</li>
+       <li><mark class="i">Résumés à froid</mark> pour avoir une vue 360 de la situation du client</li>
       </ul></li>
-     <li>API : développement et gestion en TypeScript / JavaScript</li>
+     <li>API&nbsp;: développement et gestion en TypeScript / JavaScript</li>
      <li>Espace client en PHP</li>
-     <li>Outillage : optimisation de l’utilisation de Claude via des skills et des plugins</li>
-     <li>GitHub : optimisation de la CI/CD pour respecter la réglementation SOX et mieux contrôler l’intégrité des packages</li>
+     <li>Outillage&nbsp;: optimisation de l’utilisation de <mark class="i">Claude via des skills et des plugins</mark></li>
+     <li>GitHub&nbsp;: optimisation de la <mark class="l">CI/CD pour respecter la réglementation SOX</mark> et mieux contrôler <mark class="l">l’intégrité des packages</mark></li>
     </ul>
-   </article>
-   <article class="card job">
-    <div class="job-head"><div><span class="ref mono">experience</span><h3>Lead Dev Salesforce · HomeServe Energy Services</h3><p class="org">HomeServe France, Lyon · équipe de 6 devs Salesforce</p></div><span class="date">Avr. 2024 – déc. 2025</span></div>
-    <div class="tags mono"><span class="tag">Apex</span><span class="tag">LWC</span><span class="tag">Flow</span><span class="tag">Service Cloud</span><span class="tag">FSL</span><span class="tag">Yousign</span><span class="tag">Sofacto</span><span class="tag">GCP Functions</span></div>
+    <ul class="env" aria-label="Environnement technique"><li>Agentforce</li><li>Data 360</li><li>CX Cloud</li><li>TypeScript</li><li>PHP</li><li>GitHub</li><li>Claude</li></ul>
+   </div>
+  </article>
+
+  <article class="case">
+   <div class="date"><p>Avr.<b>2024</b></p><p class="fin">déc. 2025</p><p class="ville">Lyon</p></div>
+   <div class="tulipe"><svg viewBox="0 0 200 220" aria-hidden="true"><path class="hl a" d="M100 112V0"/><path class="v" stroke-dasharray="9 7" d="M8 190C60 118 138 214 192 124M14 98C74 196 118 70 190 188"/><path class="r" d="M100 220V198C100 168 34 178 34 142C34 100 152 108 152 144C152 178 66 178 62 140C58 102 130 86 136 118C140 142 100 142 100 110V0"/><path class="plein" d="M100 16l27 44H73z"/></svg></div>
+   <p class="cap">Dénouer, puis tout droit</p>
+   <div class="notes"><h3>Lead Dev Salesforce&nbsp;· HomeServe Energy Services</h3>
+    <p class="org">HomeServe France · <mark class="e">équipe de 6&nbsp;devs</mark> Salesforce</p>
     <ul>
-     <li>Refonte de l’org : plus de 70 % du code nettoyé ou réécrit, passage à une approche « standard first »</li>
-     <li>Simplification du modèle de données</li>
-     <li>Vente de contrats : signature électronique (Yousign) et prélèvement automatique</li>
+     <li>Refonte de l’org&nbsp;: <mark class="a">plus de 70&nbsp;% du code nettoyé ou réécrit</mark>, passage à une approche <mark class="a">«&nbsp;standard first&nbsp;»</mark></li>
+     <li><mark class="a">Simplification du modèle de données</mark></li>
+     <li>Vente de contrats&nbsp;: signature électronique (Yousign) et prélèvement automatique</li>
      <li>Gestion des mandats de prélèvement en autonomie par les clients</li>
-     <li>Mise en place de la CI/CD sur GitHub (from scratch) après migration depuis GitLab, du process de déploiement et du suivi de la qualité du code</li>
-     <li>Conception technique, specs, chiffrage et revues de code</li>
-     <li>Gestion des sandboxes et des mises en production</li>
-     <li>Étude comparative des modèles d’IA pour le dev Salesforce, puis formation d’une vingtaine de devs de l’entreprise à leur usage au quotidien</li>
+     <li>Mise en place de la <mark class="l">CI/CD sur GitHub (from scratch)</mark> après migration depuis GitLab, du process de déploiement et du suivi de la <mark class="l">qualité du code</mark></li>
+     <li><mark class="e">Conception technique, specs, chiffrage et revues de code</mark></li>
+     <li>Gestion des sandboxes et des <mark class="l">mises en production</mark></li>
+     <li>Étude comparative des <mark class="i">modèles d’IA pour le dev Salesforce</mark>, puis <mark class="i">formation d’une vingtaine de devs</mark> de l’entreprise à leur usage au quotidien</li>
     </ul>
-   </article>
-   <article class="card job">
-    <div class="job-head"><div><span class="ref mono">experience</span><h3>Tech Lead · Référent technique Salesforce</h3><p class="org">Capgemini, Lyon · centre de services Salesforce, TMA et projets multi-clients</p></div><span class="date">Janv. 2021 – avr. 2024</span></div>
-    <div class="tags mono"><span class="tag">Apex</span><span class="tag">Lightning</span><span class="tag">Talend</span><span class="tag">Git</span></div>
+    <ul class="env" aria-label="Environnement technique"><li>Apex</li><li>LWC</li><li>Flow</li><li>Service Cloud</li><li>FSL</li><li>Yousign</li><li>Sofacto</li><li>GCP Functions</li></ul>
+   </div>
+  </article>
+
+  <article class="case">
+   <div class="date"><p>Janv.<b>2021</b></p><p class="fin">avr. 2024</p><p class="ville">Lyon</p></div>
+   <div class="tulipe"><svg viewBox="0 0 200 220" aria-hidden="true"><circle class="hl l" cx="100" cy="118" r="46"/><circle class="v" cx="100" cy="118" r="46"/><path class="v" d="M146 118h42M133 151l34 34M67 151l-34 34M54 118H12M67 85 33 51M133 85l34-34"/><path class="r" d="M100 220V164A46 46 0 0 0 100 72V0"/><path class="plein" d="M100 6l25 42H75zM196 118a8 8 0 1 1-16 0 8 8 0 0 1 16 0ZM176 188a8 8 0 1 1-16 0 8 8 0 0 1 16 0ZM40 188a8 8 0 1 1-16 0 8 8 0 0 1 16 0ZM20 118a8 8 0 1 1-16 0 8 8 0 0 1 16 0ZM40 48a8 8 0 1 1-16 0 8 8 0 0 1 16 0ZM176 48a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z"/></svg></div>
+   <p class="cap">Un rond-point, plusieurs clients</p>
+   <div class="notes"><h3>Tech Lead&nbsp;· Référent technique Salesforce</h3>
+    <p class="org">Capgemini · centre de services Salesforce, TMA et projets multi-clients</p>
     <ul>
-     <li>Référent technique du centre de services : conseil aux équipes, appui à la TMA sur les sujets complexes</li>
-     <li>Responsable d’application pour Séché : maintenance, évolutions, suivi des SLA et points clients réguliers</li>
-     <li>Migration de données entre deux orgs Salesforce de production avec Talend (8 mois) : architecture, développement des jobs, préparation du go-live et reprise du delta</li>
-     <li>Refonte des automatisations chez plusieurs clients pour réduire la latence et la consommation de ressources</li>
-     <li>Création d’un outil de ticketing sur Salesforce avec calcul des SLA, et de composants Lightning réutilisés par les équipes TMA</li>
-     <li>Déploiements automatisés avec Git, gestion des versions sur 2 projets, accueil et formation des nouvelles recrues</li>
+     <li><mark class="e">Référent technique du centre de services</mark>&nbsp;: conseil aux équipes, appui à la TMA sur les sujets complexes</li>
+     <li>Responsable d’application pour Séché&nbsp;: maintenance, évolutions, suivi des SLA et points clients réguliers</li>
+     <li><mark class="i">Migration de données entre deux orgs Salesforce de production</mark> avec Talend (8&nbsp;mois)&nbsp;: architecture, développement des jobs, préparation du go-live et reprise du delta</li>
+     <li><mark class="a">Refonte des automatisations</mark> chez plusieurs clients pour réduire la latence et la consommation de ressources</li>
+     <li>Création d’un <mark class="a">outil de ticketing sur Salesforce</mark> avec calcul des SLA, et de composants Lightning réutilisés par les équipes TMA</li>
+     <li><mark class="l">Déploiements automatisés avec Git</mark>, gestion des versions sur 2&nbsp;projets, <mark class="e">accueil et formation des nouvelles recrues</mark></li>
     </ul>
-   </article>
-   <article class="card job">
-    <div class="job-head"><div><span class="ref mono">experience</span><h3>Consultant Salesforce · DXC Technology</h3><p class="org">Paris · client RCI Bank (Renault et Nissan)</p></div><span class="date">Févr. 2020 – août 2020</span></div>
-    <div class="tags mono"><span class="tag">API</span><span class="tag">webMethods</span><span class="tag">Zuora</span></div>
+    <ul class="env" aria-label="Environnement technique"><li>Apex</li><li>Lightning</li><li>Talend</li><li>Git</li></ul>
+   </div>
+  </article>
+
+  <article class="case">
+   <div class="date"><p>Févr.<b>2020</b></p><p class="fin">août 2020</p><p class="ville">Paris</p></div>
+   <div class="tulipe"><svg viewBox="0 0 200 220" aria-hidden="true"><path class="hl a" d="M30 156H170M30 100H170"/><path class="v" d="M30 212V8M170 212V8M30 156H170M30 100H170"/><path class="r" d="M100 220V0"/><path class="plein" d="M100 16l27 44H73zM62 156l-16 10v-20zM154 100l-16-10v20zM62 100l-16 10V90zM154 156l-16-10v20z"/></svg></div>
+   <p class="cap">Des ponts entre systèmes</p>
+   <div class="notes"><h3>Consultant Salesforce&nbsp;· DXC Technology</h3>
+    <p class="org">Client RCI Bank (Renault et Nissan)</p>
     <ul>
-     <li>Développement d’API et de web services pour les échanges avec les partenaires, dont des appels asynchrones vers webMethods</li>
-     <li>Gestion des erreurs et suivi des traitements : objet de reporting, alertes e-mail, relance manuelle</li>
-     <li>POC interne : synchronisation Zuora / Salesforce et intégration à une communauté Salesforce</li>
+     <li>Développement <mark class="a">d’API et de web services</mark> pour les échanges avec les partenaires, dont des appels asynchrones vers webMethods</li>
+     <li><mark class="l">Gestion des erreurs et suivi des traitements</mark>&nbsp;: objet de reporting, alertes e-mail, relance manuelle</li>
+     <li>POC interne&nbsp;: synchronisation Zuora / Salesforce et intégration à une communauté Salesforce</li>
     </ul>
-   </article>
-   <article class="card job">
-    <div class="job-head"><div><span class="ref mono">experience</span><h3>Full Stack Developer · Saint-Gobain</h3><p class="org">Conflans-Sainte-Honorine</p></div><span class="date">Juin 2019 – sept. 2019</span></div>
-    <div class="tags mono"><span class="tag">VBA</span></div>
-    <ul><li>Développement en VBA avancé d’un programme de reporting sur chaque ligne de production du site</li></ul>
-   </article>
-  </div>
+    <ul class="env" aria-label="Environnement technique"><li>API</li><li>webMethods</li><li>Zuora</li></ul>
+   </div>
+  </article>
+
+  <article class="case">
+   <div class="date"><p>Juin<b>2019</b></p><p class="fin">sept. 2019</p><p class="ville">Conflans-Sainte-Honorine</p></div>
+   <div class="tulipe"><svg viewBox="0 0 200 220" aria-hidden="true"><path class="hl i" d="M10 122H190"/><path class="v" d="M8 82H192M8 122H192M8 162H192M8 202H192M30 68h18v14M150 68h18v14M56 108h18v14M168 108h18v14M22 148h18v14M134 148h18v14M44 188h18v14M160 188h18v14M30 82V68M150 82V68M56 122v-14M168 122v-14M22 162v-14M134 162v-14M44 202v-14M160 202v-14"/><path class="r" d="M100 220V0"/><path class="plein" d="M100 16l27 44H73z"/></svg></div>
+   <p class="cap">Un rapport par ligne de production</p>
+   <div class="notes"><h3>Full Stack Developer&nbsp;· Saint-Gobain</h3>
+    <ul><li>Développement en VBA avancé d’un <mark class="i">programme de reporting</mark> sur chaque ligne de production du site</li></ul>
+    <ul class="env" aria-label="Environnement technique"><li>VBA</li></ul>
+   </div>
+  </article>
  </section>
 
- <section id="formation">
-  <p class="kicker mono">education</p>
-  <div class="title"><h2>Formation</h2></div>
-  <p class="intro">Ingénieur Arts et Métiers, double diplôme entre l’ENSAM Meknès et Arts et Métiers ParisTech.</p>
-  <div class="edu">
-   <article class="card"><span class="date">2018 – 2020</span><h3><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#graduation-cap"/></svg>Génie des systèmes d’information (Bac +6)</h3><p>Arts et Métiers ParisTech, Paris · double diplôme ingénieur en convention avec l’ENSAM Meknès</p></article>
-   <article class="card"><span class="date">2016 – 2018</span><h3><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#graduation-cap"/></svg>Génie industriel (Bac +4)</h3><p>Arts et Métiers, Meknès</p></article>
-   <article class="card"><span class="date">2014 – 2016</span><h3><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#graduation-cap"/></svg>Classes préparatoires intégrées (Bac +2)</h3><p>Arts et Métiers, Meknès</p></article>
-  </div>
+ <section id="formation" aria-labelledby="t-for">
+  <div class="tete"><h2 id="t-for">Formation</h2><p>Ingénieur Arts et Métiers, double diplôme entre l’ENSAM Meknès et Arts et Métiers ParisTech.</p></div>
+  <article class="case">
+   <div class="date"><p><b>2018</b></p><p class="fin">2020</p><p class="ville">Paris</p></div>
+   <div class="tulipe"><svg viewBox="0 0 200 220" aria-hidden="true"><path class="v" d="M4 178q12-14 24 0t24 0 24 0 24 0 24 0 24 0 24 0 24 0M4 200q12-14 24 0t24 0 24 0 24 0 24 0 24 0 24 0 24 0"/><path class="r" d="M44 150v-30C44 78 100 104 100 62"/><path class="r" d="M100 220V0"/><path class="plein" d="M100 16l27 44H73zM58 150a14 14 0 1 1-28 0 14 14 0 0 1 28 0Z"/></svg></div>
+   <p class="cap">Deux écoles, un diplôme double</p>
+   <div class="notes"><h3>Génie des systèmes d’information (Bac&nbsp;+6)</h3><p class="org">Arts et Métiers ParisTech · double diplôme ingénieur en convention avec l’ENSAM Meknès</p></div>
+  </article>
+  <article class="case">
+   <div class="date"><p><b>2016</b></p><p class="fin">2018</p><p class="ville">Meknès</p></div>
+   <div class="tulipe"><svg viewBox="0 0 200 220" aria-hidden="true"><path class="v" d="M100 150H188M100 116H12"/><path class="r" d="M100 220V0"/><path class="plein" d="M100 16l27 44H73z"/></svg></div>
+   <p class="cap">Tout droit</p>
+   <div class="notes"><h3>Génie industriel (Bac&nbsp;+4)</h3><p class="org">Arts et Métiers</p></div>
+  </article>
+  <article class="case depart">
+   <div class="date"><p><b>2014</b></p><p class="fin">2016</p><p class="ville">Meknès</p></div>
+   <div class="tulipe"><svg viewBox="0 0 200 220" aria-hidden="true"><path class="r" d="M100 130V0"/><path class="plein" d="M100 16l27 44H73zM122 130a22 22 0 1 1-44 0 22 22 0 0 1 44 0ZM30 170h20v16H30zM70 170h20v16H70zM110 170h20v16h-20zM150 170h20v16h-20zM50 186h20v16H50zM90 186h20v16H90zM130 186h20v16h-20z"/><path class="v" stroke-width="3" d="M30 170h140v32H30z"/></svg></div>
+   <p class="cap">Départ</p>
+   <div class="notes"><h3>Classes préparatoires intégrées (Bac&nbsp;+2)</h3><p class="org">Arts et Métiers</p></div>
+  </article>
  </section>
+</div>
+</div>
 
- <section id="contact" class="contact">
-  <p class="kicker mono">contact</p>
-  <h2>On en parle ?</h2>
-  <p>Décines-Charpieu (Lyon) · Permis B et A2 · Français, anglais. En dehors du code : gaming, design et motion design, cuisine, vélo, moto.</p>
-  <div class="actions">
-   <a class="big" href="mailto:amine.idrissi.taghki@gmail.com"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#mail"/></svg>amine.idrissi.taghki@gmail.com</a>
-   <a class="pill" href="cv.html">Voir le CV une page<svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#arrow-up-right"/></svg></a>
-  </div>
- </section>
+<section id="outils" class="wrap bloc">
+ <h2>Mon environnement et mes outils</h2>
+ <p>Les technologies que j’utilise en mission, de la plateforme Salesforce à la CI/CD.</p>
+ <div class="outils">
+  <div><h3>Plateforme</h3><ul><li class="cle"><span>Apex</span></li><li class="cle"><span>LWC</span></li><li class="cle"><span>Flow</span></li><li class="cle"><span>Service Cloud</span></li><li class="cle"><span>Field Service</span></li><li class="cle"><span>Administration</span></li></ul></div>
+  <div><h3>Données et IA</h3><ul><li class="cle"><span>Agentforce</span></li><li class="cle"><span>Data 360</span></li><li class="cle"><span>CX Cloud</span></li><li class="cle"><span>Claude</span></li></ul></div>
+  <div><h3>Intégration</h3><ul><li class="cle"><span>API REST</span></li><li class="cle"><span>Cloud Functions</span></li><li class="cle"><span>Talend</span></li><li class="cle"><span>Yousign</span></li><li class="cle"><span>Sofacto</span></li></ul></div>
+  <div><h3>Développement</h3><ul><li class="cle"><span>TypeScript</span></li><li class="cle"><span>JavaScript</span></li><li class="cle"><span>PHP</span></li><li class="cle"><span>Modèle de données</span></li></ul></div>
+  <div><h3>CI/CD</h3><ul><li class="cle"><span>GitHub</span></li><li class="cle"><span>Git</span></li><li class="cle"><span>GitLab</span></li><li class="cle"><span>Conformité SOX</span></li></ul></div>
+ </div>
+</section>
+
+<section id="livraison" class="wrap bloc">
+ <h2>Du besoin à la production</h2>
+ <p>Ma façon de mener un sujet Salesforce, de la conception à la mise en production.</p>
+ <svg class="profil" viewBox="0 0 1240 214" aria-hidden="true">
+<g class="hl l"><path pathLength="1" style="--n:0" d="M-1 219Q5 209 11 198"/><path pathLength="1" style="--n:1" d="M36 190Q29 199 26 209"/><path pathLength="1" style="--n:2" d="M45 218Q50 205 57 193"/><path pathLength="1" style="--n:3" d="M84 185Q78 198 72 212"/><path pathLength="1" style="--n:4" d="M92 213Q102 195 111 177"/><path pathLength="1" style="--n:5" d="M136 172Q127 193 114 212"/><path pathLength="1" style="--n:6" d="M140 209Q155 188 164 164"/><path pathLength="1" style="--n:7" d="M187 163Q172 191 159 219"/><path pathLength="1" style="--n:8" d="M183 211Q196 189 208 167"/><path pathLength="1" style="--n:9" d="M228 170Q217 189 208 210"/><path pathLength="1" style="--n:10" d="M230 210Q243 189 253 166"/><path pathLength="1" style="--n:11" d="M285 147Q267 182 250 218"/><path pathLength="1" style="--n:12" d="M269 218Q291 178 313 137"/><path pathLength="1" style="--n:13" d="M338 135Q315 173 296 213"/><path pathLength="1" style="--n:14" d="M315 217Q339 170 367 124"/><path pathLength="1" style="--n:15" d="M393 111Q367 166 338 218"/><path pathLength="1" style="--n:16" d="M360 217Q388 161 418 105"/><path pathLength="1" style="--n:17" d="M450 94Q420 153 388 210"/><path pathLength="1" style="--n:18" d="M404 219Q438 153 474 90"/><path pathLength="1" style="--n:19" d="M501 84Q464 147 432 213"/><path pathLength="1" style="--n:20" d="M453 212Q487 150 519 87"/><path pathLength="1" style="--n:21" d="M540 93Q508 156 473 217"/><path pathLength="1" style="--n:22" d="M497 215Q525 160 554 106"/><path pathLength="1" style="--n:23" d="M574 108Q546 161 517 214"/><path pathLength="1" style="--n:24" d="M541 215Q566 171 588 126"/><path pathLength="1" style="--n:25" d="M612 121Q589 171 563 219"/><path pathLength="1" style="--n:26" d="M588 214Q609 172 632 130"/><path pathLength="1" style="--n:27" d="M656 129Q637 171 612 211"/><path pathLength="1" style="--n:28" d="M634 212Q659 168 682 123"/><path pathLength="1" style="--n:29" d="M706 120Q681 168 656 215"/><path pathLength="1" style="--n:30" d="M677 216Q705 163 732 109"/><path pathLength="1" style="--n:31" d="M761 102Q729 157 700 213"/><path pathLength="1" style="--n:32" d="M719 216Q750 159 781 102"/><path pathLength="1" style="--n:33" d="M804 96Q771 156 740 218"/><path pathLength="1" style="--n:34" d="M768 210Q800 146 833 83"/><path pathLength="1" style="--n:35" d="M860 77Q824 144 790 212"/><path pathLength="1" style="--n:36" d="M812 212Q849 142 886 73"/><path pathLength="1" style="--n:37" d="M910 71Q872 142 832 211"/><path pathLength="1" style="--n:38" d="M857 210Q898 137 936 62"/><path pathLength="1" style="--n:39" d="M953 72Q915 143 879 214"/><path pathLength="1" style="--n:40" d="M903 210Q937 143 974 78"/><path pathLength="1" style="--n:41" d="M992 81Q958 150 920 217"/><path pathLength="1" style="--n:42" d="M946 209Q987 136 1025 61"/><path pathLength="1" style="--n:43" d="M1056 49Q1009 132 965 217"/><path pathLength="1" style="--n:44" d="M990 217Q1035 126 1084 37"/><path pathLength="1" style="--n:45" d="M1110 34Q1061 124 1012 215"/><path pathLength="1" style="--n:46" d="M1037 216Q1088 116 1143 17"/><path pathLength="1" style="--n:47" d="M1161 22Q1112 120 1060 217"/><path pathLength="1" style="--n:48" d="M1085 210Q1133 118 1185 27"/><path pathLength="1" style="--n:49" d="M1210 19Q1159 116 1108 214"/><path pathLength="1" style="--n:50" d="M1129 215Q1179 120 1231 27"/><path pathLength="1" style="--n:51" d="M1242 46Q1197 131 1150 216"/><path pathLength="1" style="--n:52" d="M1174 214Q1207 149 1243 86"/><path pathLength="1" style="--n:53" d="M1239 134Q1219 175 1197 215"/><path pathLength="1" style="--n:54" d="M1221 214Q1231 197 1239 179"/></g>
+<path class="trait" d="M0 196Q32 193 60 190Q81 181 103 176Q143 167 180 158Q209 162 240 170Q275 158 309 142Q344 130 380 118Q415 102 450 92Q485 88 516 84Q552 102 590 122Q621 125 650 132Q686 123 722 112Q762 105 800 96Q832 83 860 74Q892 72 929 66Q963 75 1000 80Q1029 60 1060 44Q1095 31 1134 22Q1186 24 1240 22"/>
+  <path class="trait" d="M103 176v38M309 142v72M516 84v130M722 112v102M929 66v148M1134 22v192"/>
+  <circle cx="103" cy="176" r="10"/><circle cx="309" cy="142" r="10"/><circle cx="516" cy="84" r="10"/><circle cx="722" cy="112" r="10"/><circle cx="929" cy="66" r="10"/>
+  <path class="trait" d="M1134 22v-54h46v32h-46"/><path class="plein" d="M1134-32h12v11h-12zM1157-32h12v11h-12zM1145-21h12v11h-12zM1168-21h12v11h-12zM1134-10h12v10h-12zM1157-10h12v10h-12z"/>
+ </svg>
+ <ol class="etapes">
+  <li><h3>Conception et specs</h3><p>Conception technique et spécifications, en partant du standard avant le spécifique.</p></li>
+  <li><h3>Chiffrage</h3><p>Estimation de la charge et découpage du travail pour l’équipe.</p></li>
+  <li><h3>Développe&shy;ment</h3><p>Apex, LWC, Flow, API TypeScript / JavaScript et intégrations (Yousign, Sofacto, Google Cloud Functions).</p></li>
+  <li><h3>Revue de code</h3><p>Revues systématiques et suivi de la qualité du code.</p></li>
+  <li><h3>CI/CD et sandboxes</h3><p>Pipelines GitHub conformes SOX, contrôle de l’intégrité des packages, gestion des sandboxes.</p></li>
+  <li><h3>Mise en production</h3><p>Déploiement, go-live et suivi après la mise en production.</p></li>
+ </ol>
+</section>
+
+<section id="contact" class="wrap contact">
+ <h2><mark class="e">On en parle&nbsp;?</mark></h2>
+ <a class="mail" href="mailto:amine.idrissi.taghki@gmail.com">amine.idrissi.taghki@gmail.com</a>
+ <p>Décines-Charpieu (Lyon) · Permis B et A2 · Français, anglais. En dehors du code&nbsp;: gaming, design et motion design, cuisine, vélo, moto.</p>
+ <div class="actions"><a class="bouton" href="cv.html">Voir le CV une page</a></div>
+</section>
+<div class="paysage suite"><svg class="land" viewBox="0 0 2640 446" aria-hidden="true"><use href="#art"/></svg></div>
 </main>
-<footer>Mohammed Amine IDRISSI TAGHKI · Lead Dev Salesforce · Lyon</footer>
+<footer class="wrap">Mohammed Amine IDRISSI TAGHKI · Lead Dev Salesforce · Lyon</footer>
 <script>
 document.getElementById('theme').addEventListener('click',()=>{const r=document.documentElement;r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('theme',r.dataset.theme)}catch(e){}});
+
+// La moto suit la route : elle reste à mi-hauteur de l'écran pendant que le papier défile.
+{
+ const main=document.querySelector('main'),moto=document.getElementById('moto'),lacets=document.getElementById('lacets');
+ let etapes,sens=180,avant=0,attente;
+ const boite=(e,m)=>{const r=e.getBoundingClientRect();return{haut:r.top-m.top,bas:r.bottom-m.top,gauche:r.left-m.left,large:r.width}};
+ const mesurer=()=>{
+  const m=main.getBoundingClientRect(),land=boite(document.querySelector('.land'),m),k=land.large/2640;
+  const depart=Math.max(innerHeight/2,land.haut+306*k-innerHeight*.35);
+  etapes=[{haut:depart,bas:land.bas,h1:depart,h2:land.bas,p:lacets,k,dx:land.gauche,dy:land.haut,de:.32,loin:1}];
+  for(const c of document.querySelectorAll('.tulipe')){const b=boite(c,m);if(!b.large)continue;const s=c.querySelector('svg'),q=s&&boite(s,m),p=[...c.querySelectorAll('.r')].at(-1);etapes.push({haut:b.haut,bas:b.bas,x:b.gauche+b.large/2,p,...q&&{h1:q.haut,h2:q.bas,k:q.large/200,dx:q.gauche,dy:q.haut,de:0}})}
+  rouler();
+ };
+ const rouler=()=>{
+  attente=0;
+  const fin=etapes.at(-1),y=Math.min(Math.max(innerHeight/2-main.getBoundingClientRect().top,etapes[0].haut),fin.h1+130*fin.k);
+  let e=etapes.find(e=>y<e.bas)||fin,x=e.x,yy=y,angle=0,taille=1;
+  if(Math.abs(y-avant)>.5){sens=y>avant?180:0;avant=y}
+  if(e.p&&y>=e.h1&&y<e.h2){
+   const L=e.p.getTotalLength(),t=e===fin?(y-e.h1)/(130*e.k):e.de+(1-e.de)*(y-e.h1)/(e.h2-e.h1),pt=d=>e.p.getPointAtLength((1-t)*L+d),a=pt(-2),b=pt(2),c=pt(0);
+   x=e.dx+c.x*e.k;yy=e.dy+c.y*e.k;angle=Math.atan2(b.x-a.x,a.y-b.y)*180/Math.PI;if(e.loin)taille=.35+.65*t;
+  }
+  moto.style.transform=`translate(${x}px,${yy}px) rotate(${angle+sens}deg) scale(${taille*(innerWidth<760?.62:1)})`;
+ };
+ addEventListener('scroll',()=>attente||=requestAnimationFrame(rouler),{passive:true});
+ new ResizeObserver(mesurer).observe(main);
+}
 </script>
 </body>
 </html>

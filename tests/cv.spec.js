@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { readFileSync } from 'node:fs';
 
 test.beforeEach(async ({ page }) => {
   page.jsErrors = [];
@@ -31,7 +32,19 @@ test('le texte du CV est du vrai texte, lisible par une machine', async ({ page 
   }
 });
 
-// Un ATS lit le texte dans l'ordre du code HTML : nom et expérience avant la colonne latérale.
+// Le PDF est ce que lit un ATS. À relancer après chaque modification de cv.html : npm run pdf.
+test('cv.pdf est à jour : même texte, dans le même ordre que cv.html', async ({ page, browserName }) => {
+  test.skip(browserName !== 'chromium', 'le PDF est le même pour tous : vérifié une fois');
+  const file = readFileSync(new URL('../cv.pdf', import.meta.url));
+  const { getDocument } = await import('pdfjs-dist/legacy/build/pdf.mjs');
+  const doc = await getDocument({ data: new Uint8Array(file) }).promise;
+  const { items } = await (await doc.getPage(1)).getTextContent();
+  const compact = (text) => text.replace(/\s+/g, '');
+  expect(compact(items.map((i) => i.str).join(''))).toBe(compact(await page.locator('#page').textContent()));
+  expect(file.toString('latin1'), 'police variable ou dégradé : mal lus hors de Chrome').not.toMatch(/\/Type3|\/ShadingType/);
+});
+
+// Un ATS lit le texte dans l'ordre du code HTML : nom et expérience avant les compétences.
 test('ordre de lecture ATS : nom et expérience avant les compétences', async ({ page }) => {
   const order = await page.locator('#page').evaluate((root) =>
     [...root.querySelectorAll('h1, h2')].map((h) => h.textContent.trim().split(/\s+/)[0]));
@@ -46,10 +59,9 @@ test('ligatures désactivées : « fi » reste lisible par les ATS', async ({ pa
 test.describe('impression', () => {
   test.beforeEach(async ({ page }) => { await page.emulateMedia({ media: 'print' }); });
 
-  test('aucune colonne ne déborde de la page A4', async ({ page }) => {
-    const cols = await page.evaluate(() => [...document.querySelectorAll('#page .side, #page .main')]
-      .map((el) => ({ cls: el.className, over: el.scrollHeight - el.clientHeight })));
-    for (const c of cols) expect(c.over, `la colonne « ${c.cls} » déborde de ${c.over} px`).toBeLessThanOrEqual(1);
+  test('le contenu ne déborde pas de la page A4', async ({ page }) => {
+    await page.evaluate(() => document.fonts.ready);
+    expect(await page.locator('#page').evaluate((el) => el.scrollHeight - el.clientHeight)).toBeLessThanOrEqual(1);
   });
 
   test('la barre d’outils n’apparaît pas', async ({ page }) => {
